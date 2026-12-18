@@ -168,7 +168,17 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
 </style>
 <style>
 .vhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:16px}
-.vhead p{margin:0;font-size:20px}
+.vhead p{margin:0;font-size:20px;flex:1 1 300px}
+.qr{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--line);border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(18,13,38,.5);padding:8px 8px 4px;cursor:zoom-in;color:var(--ink);font-size:14px;line-height:1.3}
+.qr .qrsvg{width:128px;height:128px;display:block}
+@media(max-width:700px){.qr{display:none}}
+.qrmodal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(18,13,38,.75);padding:16px;cursor:zoom-out}
+.qrmodal[hidden]{display:none}
+.qrbox{background:var(--line);border:6px solid var(--ink);box-shadow:12px 12px 0 rgba(18,13,38,.6);padding:20px 24px;text-align:center;color:var(--ink)}
+.qrbox .qrsvg{width:min(68vh,80vw);height:min(68vh,80vw);display:block;margin:0 auto 12px}
+.qrbox p{margin:4px 0;font-size:24px}
+.qrbox .qrurl{font-size:16px;color:#5a5690}
+
 .vhead b{color:var(--goldL);font-weight:400}
 .live{font-size:16px;color:var(--muted)}
 .live::before{content:"";display:inline-block;width:10px;height:10px;background:#5cc23a;margin-right:8px;animation:blink 1s steps(2,jump-none) infinite}
@@ -196,11 +206,12 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
 <section id="v-vote" class="view page" aria-label="比賽項目投票">
   <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>比賽項目投票</h2><span class="sample" id="vmode">示意模式：其他人的票是模擬的</span></div>
   <div class="panel sheet">
-    <div class="vhead"><p>接下來想比什麼？每人最多投 <b id="vmax">5</b> 項，你還可以投 <b id="vleft">5</b> 票。再按一次可以取消。</p><span class="live" id="vlive">即時更新中</span></div>
+    <div class="vhead"><p>接下來想比什麼？每人最多投 <b id="vmax">5</b> 項，你還可以投 <b id="vleft">5</b> 票。再按一次可以取消。</p><span class="live" id="vlive">即時更新中</span><button class="qr" id="qrBtn" type="button" aria-label="放大投票頁的 QR code"><svg class="qrsvg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="投票頁 QR code：https://reytai-hldwn.github.io/holdwincup/#vote"><rect width="37" height="37" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h2v1h-2zM23 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM19 4h6v1h-6zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM17 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h4v1h-4zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h2v1h-2zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h3v1h-3zM16 9h1v1h-1zM24 9h2v1h-2zM2 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM17 10h1v1h-1zM19 10h1v1h-1zM26 10h3v1h-3zM31 10h3v1h-3zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM16 11h2v1h-2zM20 11h3v1h-3zM24 11h2v1h-2zM30 11h3v1h-3zM2 12h1v1h-1zM4 12h7v1h-7zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h2v1h-2zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM21 13h2v1h-2zM27 13h8v1h-8zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h3v1h-3zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h2v1h-2zM2 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h2v1h-2zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h3v1h-3zM31 15h1v1h-1zM33 15h2v1h-2zM2 16h2v1h-2zM6 16h4v1h-4zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM27 16h4v1h-4zM32 16h2v1h-2zM2 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h1v1h-1zM4 18h2v1h-2zM7 18h3v1h-3zM11 18h1v1h-1zM13 18h3v1h-3zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h1v1h-1zM12 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h5v1h-5zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM17 21h1v1h-1zM19 21h4v1h-4zM24 21h1v1h-1zM26 21h2v1h-2zM30 21h3v1h-3zM2 22h7v1h-7zM15 22h4v1h-4zM22 22h2v1h-2zM25 22h3v1h-3zM29 22h3v1h-3zM34 22h1v1h-1zM2 23h3v1h-3zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h6v1h-6zM29 23h4v1h-4zM2 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM22 24h2v1h-2zM32 24h2v1h-2zM2 25h1v1h-1zM6 25h1v1h-1zM9 25h2v1h-2zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM30 25h5v1h-5zM2 26h3v1h-3zM8 26h3v1h-3zM12 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM26 26h5v1h-5zM10 27h2v1h-2zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h3v1h-3zM25 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM24 29h3v1h-3zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM11 30h4v1h-4zM16 30h2v1h-2zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h6v1h-6zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h2v1h-2zM25 31h3v1h-3zM29 31h4v1h-4zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM12 32h1v1h-1zM15 32h2v1h-2zM18 32h3v1h-3zM22 32h2v1h-2zM26 32h2v1h-2zM29 32h2v1h-2zM33 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM16 33h3v1h-3zM20 33h3v1h-3zM29 33h4v1h-4zM2 34h7v1h-7zM10 34h2v1h-2zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z" fill="#120d26"/></svg><span>手機掃這裡投票</span></button></div>
     <div class="vcards" id="vcards" aria-live="polite"></div>
     <form class="vadd" id="vadd"><label for="vname">想比別的？</label><input id="vname" maxlength="16" placeholder="例如：桌球" autocomplete="off"><button class="btn" type="submit">新增項目</button><p class="vmsg" id="vmsg" aria-live="polite"></p></form>
   </div>
 </section>
+<div class="qrmodal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="投票頁 QR code"><div class="qrbox"><svg class="qrsvg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="投票頁 QR code：https://reytai-hldwn.github.io/holdwincup/#vote"><rect width="37" height="37" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h2v1h-2zM23 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM19 4h6v1h-6zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM17 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h4v1h-4zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h2v1h-2zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h3v1h-3zM16 9h1v1h-1zM24 9h2v1h-2zM2 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM17 10h1v1h-1zM19 10h1v1h-1zM26 10h3v1h-3zM31 10h3v1h-3zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM16 11h2v1h-2zM20 11h3v1h-3zM24 11h2v1h-2zM30 11h3v1h-3zM2 12h1v1h-1zM4 12h7v1h-7zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h2v1h-2zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM21 13h2v1h-2zM27 13h8v1h-8zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h3v1h-3zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h2v1h-2zM2 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h2v1h-2zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h3v1h-3zM31 15h1v1h-1zM33 15h2v1h-2zM2 16h2v1h-2zM6 16h4v1h-4zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM27 16h4v1h-4zM32 16h2v1h-2zM2 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h1v1h-1zM4 18h2v1h-2zM7 18h3v1h-3zM11 18h1v1h-1zM13 18h3v1h-3zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h1v1h-1zM12 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h5v1h-5zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM17 21h1v1h-1zM19 21h4v1h-4zM24 21h1v1h-1zM26 21h2v1h-2zM30 21h3v1h-3zM2 22h7v1h-7zM15 22h4v1h-4zM22 22h2v1h-2zM25 22h3v1h-3zM29 22h3v1h-3zM34 22h1v1h-1zM2 23h3v1h-3zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h6v1h-6zM29 23h4v1h-4zM2 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM22 24h2v1h-2zM32 24h2v1h-2zM2 25h1v1h-1zM6 25h1v1h-1zM9 25h2v1h-2zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM30 25h5v1h-5zM2 26h3v1h-3zM8 26h3v1h-3zM12 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM26 26h5v1h-5zM10 27h2v1h-2zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h3v1h-3zM25 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM24 29h3v1h-3zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM11 30h4v1h-4zM16 30h2v1h-2zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h6v1h-6zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h2v1h-2zM25 31h3v1h-3zM29 31h4v1h-4zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM12 32h1v1h-1zM15 32h2v1h-2zM18 32h3v1h-3zM22 32h2v1h-2zM26 32h2v1h-2zM29 32h2v1h-2zM33 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM16 33h3v1h-3zM20 33h3v1h-3zM29 33h4v1h-4zM2 34h7v1h-7zM10 34h2v1h-2zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z" fill="#120d26"/></svg><p>用手機掃描，直接打開投票頁</p><p class="qrurl">reytai-hldwn.github.io/holdwincup/#vote</p></div></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -338,7 +349,7 @@ function drawScene(t){
   bx.drawImage(back,0,0);
   for(const c of clouds)bx.drawImage(c.s,Math.round(wrap(c.x+t*c.v,c.w)),c.y);
   bx.drawImage(front,0,0);
-  const showSign=W>=260,sx=W-84,sy=Math.round(GY*.3)+Math.round(Math.sin(t*1.6)),cyc=t%8;
+  const showSign=W>=260&&['title','menu'].includes(document.body.dataset.view),sx=W-84,sy=Math.round(GY*.3)+Math.round(Math.sin(t*1.6)),cyc=t%8;
   if(showSign){bx.drawImage(sign.s,sx,sy);
   px(bx,'#5e5a8a',sx+18,sy+18,1,6);px(bx,'#5e5a8a',sx+51,sy+18,1,6);
   px(bx,'#120d26',sx+8,sy+24,54,26);px(bx,'#2b2961',sx+9,sy+25,52,24);px(bx,'#3d3a82',sx+9,sy+25,52,1);px(bx,'#3d3a82',sx+9,sy+25,1,24);
@@ -359,7 +370,7 @@ function drawScene(t){
 const FIREBASE_CONFIG={apiKey:"AIzaSyAPOSO8mIBN9C8t6TRC8hQ8BeTYmj5IPsU",authDomain:"holdwin-cup.firebaseapp.com",databaseURL:"https://holdwin-cup-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"holdwin-cup",storageBucket:"holdwin-cup.firebasestorage.app",messagingSenderId:"140791502442",appId:"1:140791502442:web:af47824198a30a64721c13"};
 const LIVE=!!FIREBASE_CONFIG&&location.hostname.endsWith('github.io');
 const MAX_PICKS=5,MAX_OPTIONS=40;
-const DEFAULT_OPTIONS=['麻將','英雄聯盟','飛鏢','射箭','保齡球','反應力','問答','樂樂棒','躲避球','鬼抓人','Switch','辦公室椅競速大賽'];
+const DEFAULT_OPTIONS=['麻將','英雄聯盟','飛鏢','射箭','保齡球','反應力','問答','樂樂棒','躲避球','鬼抓人','Switch','辦公室椅競速大賽','德州撲克'];
 const VCACHE='holdwin-vote-cache';
 let VS={options:DEFAULT_OPTIONS.map((name,i)=>({id:'o'+(i+1),name,votes:null})),mine:[]};
 try{const c=JSON.parse(localStorage.getItem(VCACHE));if(c&&Array.isArray(c.options)&&c.options.length)VS={options:c.options,mine:c.mine||[]}}catch(e){}
@@ -388,7 +399,7 @@ function recompute(){
   try{localStorage.setItem(VCACHE,JSON.stringify(VS))}catch(e){}
   renderVote();
 }
-const DEMO={options:[['麻將',8],['英雄聯盟',7],['飛鏢',9],['射箭',6],['保齡球',11],['反應力',4],['問答',7],['樂樂棒',5],['躲避球',8],['鬼抓人',3],['Switch',6],['辦公室椅競速大賽',10]].map(([name,votes],i)=>({id:'o'+(i+1),name,votes})),mine:[]};
+const DEMO={options:[['麻將',8],['英雄聯盟',7],['飛鏢',9],['射箭',6],['保齡球',11],['反應力',4],['問答',7],['樂樂棒',5],['躲避球',8],['鬼抓人',3],['Switch',6],['辦公室椅競速大賽',10],['德州撲克',6]].map(([name,votes],i)=>({id:'o'+(i+1),name,votes})),mine:[]};
 function demoShow(){VS=JSON.parse(JSON.stringify(DEMO));renderVote()}
 function demoTick(){const o=DEMO.options[Math.floor(Math.random()*DEMO.options.length)];if(Math.random()<.8)o.votes++;else if(o.votes>1)o.votes--;demoShow()}
 function renderVote(){
@@ -441,6 +452,9 @@ $('#vadd').addEventListener('submit',async e=>{
   $('#vmsg').textContent=got?`已新增「${name}」，並幫你投了一票。`:`已新增「${name}」。你的 ${MAX_PICKS} 票用完了，想投它要先取消一項。`;
 });
 $('#vmode').hidden=LIVE;
+$('#qrBtn').addEventListener('click',()=>{$('#qrModal').hidden=false});
+$('#qrModal').addEventListener('click',()=>{$('#qrModal').hidden=true});
+
 function startVote(){
   renderVote();
   if(!LIVE){demoShow();setLive('示意模式');if(!vStarted){vStarted=true;setInterval(()=>{if(document.body.dataset.view==='vote'&&document.visibilityState==='visible')demoTick()},2500)}return}
@@ -471,6 +485,7 @@ const fsb=$('#fs');if(!document.fullscreenEnabled)fsb.hidden=true;
 fsb.addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{fsb.hidden=true})}catch(e){fsb.hidden=true}});
 document.addEventListener('keydown',e=>{
   const v=document.body.dataset.view;
+  if(e.key==='Escape'&&!$('#qrModal').hidden){$('#qrModal').hidden=true;return}
   if(e.key==='Escape'&&RENDER[v]&&e.target.tagName!=='INPUT'){go('menu');return}
   if(e.target.tagName==='INPUT')return;
   if(v==='title'&&(e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){e.preventDefault();sfx.sel();go('menu')}
