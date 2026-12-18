@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宏穩盃</title>
-<meta name="description" content="宏穩盃 HOLDWIN CUP 2027 公司內部競賽：最新消息、分組名單、賽程與總積分。">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://holdwin-cup-default-rtdb.asia-southeast1.firebasedatabase.app">
+<meta name="description" content="宏穩盃 HOLDWIN CUP 2027 公司內部競賽：比賽項目投票、最新消息、分組名單、賽程與總積分。">
 <style>
 @font-face{font-family:Cubic;src:url(cubic11.woff2) format("woff2");font-display:block}
 :root{--ink:#120d26;--panel:#1f1d45;--panel2:#2b2961;--line:#f4f1ff;--gold:#f6c02c;--goldL:#fff2a8;--goldD:#c78f12;--muted:#c9c5f0;color-scheme:dark}
@@ -90,11 +92,115 @@ body[data-view=title] .hud .home{visibility:hidden}
       <li><button class="mi lock" data-soon><svg class="tri" viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h2v1h2v3h-2v1h-2v1h-2z"/></svg>分組名單<span class="tag">即將開放</span></button></li>
       <li><button class="mi lock" data-soon><svg class="tri" viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h2v1h2v3h-2v1h-2v1h-2z"/></svg>賽程與賽果<span class="tag">即將開放</span></button></li>
       <li><button class="mi lock" data-soon><svg class="tri" viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h2v1h2v3h-2v1h-2v1h-2z"/></svg>總積分榜<span class="tag">即將開放</span></button></li>
+      <li><button class="mi" data-go="vote"><svg class="tri" viewBox="0 0 6 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h2v1h2v3h-2v1h-2v1h-2z"/></svg>比賽項目投票<span class="tag gold">投票中</span></button></li>
     </ul>
     <p class="toast" id="mtoast" aria-live="polite"></p>
   </nav>
 </section>
 
+<style>
+.page{flex-direction:column;align-items:center;gap:20px;padding:76px 16px 24vh}
+.ptop{width:min(1040px,100%);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ptop h2{margin:0;font-weight:400;font-size:36px;text-shadow:4px 4px 0 var(--ink)}
+.sample{margin-left:auto;font-size:16px;background:var(--ink);color:var(--goldL);padding:2px 10px}
+.btn{background:var(--gold);color:#3a2400;border:4px solid var(--ink);box-shadow:inset 4px 4px 0 var(--goldL),inset -4px -4px 0 var(--goldD),4px 4px 0 var(--ink);padding:4px 14px;font-size:18px}
+.btn:active{transform:translate(4px,4px);box-shadow:inset 4px 4px 0 var(--goldD),inset -4px -4px 0 var(--goldL)}
+.btn.dark{background:var(--panel2);color:#fff;box-shadow:inset 4px 4px 0 #3d3a82,inset -4px -4px 0 #1a1840,4px 4px 0 var(--ink)}
+.sheet{width:min(1040px,100%)}
+.sheet h3{font-size:28px}
+.muted{color:var(--muted);font-size:18px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--panel2);border:4px solid var(--ink);box-shadow:inset 4px 4px 0 #3d3a82;padding:14px 16px}
+.card h4{margin:0 0 6px;font-weight:400;font-size:26px;color:#fff}
+.card .kind{display:inline-block;font-size:16px;background:var(--gold);color:#3a2400;padding:0 8px;margin-bottom:8px}
+.card ul{margin:0;padding-left:1.2em;font-size:18px;line-height:1.6}
+.hero{text-align:center;padding:28px 20px 24px}
+.hero .t{font-size:96px}
+.hero .open{margin:16px 0 4px;font-size:48px;color:#fff;text-shadow:4px 4px 0 var(--ink)}
+.hero .cd{margin:0;font-size:24px;color:var(--goldL);animation:blink 1.2s steps(2,jump-none) infinite}
+.hero .cd.on{animation:none;font-size:36px}
+@media(max-width:700px){.hero .t{font-size:60px}.hero .open{font-size:30px}.ptop h2{font-size:28px}}
+.news{display:grid;gap:14px}
+.post{background:var(--panel2);border:4px solid var(--ink);padding:12px 16px}
+.post.link{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:inset 0 0 0 4px var(--gold)}
+.post.link:hover{background:#34327a}
+.post .more{display:block;margin-top:8px;font-size:16px;color:var(--goldL)}
+.post time{font-size:16px;color:var(--goldL)}
+.post h4{margin:2px 0 6px;font-weight:400;font-size:24px}
+.post p{margin:0;font-size:18px;color:var(--line)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.grp{background:var(--panel2);border:4px solid var(--ink)}
+.gh{display:flex;justify-content:space-between;align-items:center;background:var(--g);color:#fff;padding:4px 12px;font-size:26px;text-shadow:3px 3px 0 var(--ink);box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.25)}
+.gh span{font-size:18px}
+.mem{list-style:none;margin:0;padding:10px 12px;display:grid;gap:4px;font-size:20px}
+.mem li{display:flex;justify-content:space-between;gap:8px}
+.mem i{font-style:normal;font-size:16px;color:var(--muted)}
+.sec{margin:0 0 12px;font-size:24px;color:var(--goldL);text-shadow:3px 3px 0 var(--ink)}
+.month{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;background:var(--panel2);border:4px solid var(--ink);padding:14px 16px;margin-bottom:14px}
+.month .m{font-size:40px;line-height:1;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.month .m small{display:block;font-size:16px;color:var(--goldL);margin-top:8px}
+.month h4{margin:0;font-weight:400;font-size:26px}
+.month .meta{font-size:18px;color:var(--muted);margin:2px 0 8px}
+.st{font-size:16px;padding:0 8px;margin-left:8px;vertical-align:middle;background:#8f8bc0;color:var(--ink)}
+.st.done{background:#2f9e48;color:#fff}.st.next{background:var(--gold);color:#3a2400}
+.res{display:grid;gap:8px;margin-top:6px}
+.res .it{font-size:18px;color:var(--goldL)}
+.rk{display:flex;flex-wrap:wrap;gap:6px}
+.brk{display:block;width:100%;max-width:640px;margin-top:6px;background:var(--ink);padding:8px}
+.rk span{background:var(--g);color:#fff;padding:0 8px;font-size:18px;text-shadow:2px 2px 0 var(--ink)}
+@media(max-width:560px){.month{grid-template-columns:minmax(0,1fr)}}
+.lb{display:grid;gap:12px}
+.lr{display:grid;grid-template-columns:48px 120px minmax(0,1fr) 88px;align-items:center;gap:12px;font-size:24px}
+.lr .no{font-size:36px;color:var(--goldL);text-shadow:3px 3px 0 var(--ink)}
+.lr .nm{color:#fff}
+.lr .bar{height:28px;background:var(--ink);padding:4px}
+.lr .bar i{display:block;height:100%;background:var(--g);box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.25);min-width:4px}
+.lr b{font-weight:400;text-align:right;color:#fff}
+@media(max-width:560px){.lr{grid-template-columns:36px 80px minmax(0,1fr) 64px;font-size:18px}.lr .no{font-size:28px}}
+.scroll{overflow-x:auto}
+table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-width:520px}
+.bd th,.bd td{padding:6px 8px;text-align:right;border-bottom:4px solid var(--ink)}
+.bd th:first-child,.bd td:first-child{text-align:left}
+.bd th{font-weight:400;color:var(--goldL)}
+.rules{margin-top:20px;font-size:18px;color:var(--line)}
+.rules summary{cursor:pointer;color:var(--goldL)}
+.rules ul{margin:8px 0 0;padding-left:1.2em;line-height:1.7}
+</style>
+<style>
+.vhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:16px}
+.vhead p{margin:0;font-size:20px}
+.vhead b{color:var(--goldL);font-weight:400}
+.live{font-size:16px;color:var(--muted)}
+.live::before{content:"";display:inline-block;width:10px;height:10px;background:#5cc23a;margin-right:8px;animation:blink 1s steps(2,jump-none) infinite}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:18px}
+.vc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:var(--panel2);border:4px solid var(--ink);box-shadow:inset 0 0 0 4px #3d3a82,6px 6px 0 rgba(18,13,38,.5);padding:14px 12px 12px;min-height:236px}
+.vc .rkb{align-self:flex-start;font-size:18px;background:var(--ink);color:#fff;padding:0 8px}
+.vc h4{margin:auto 0 0;font-weight:400;font-size:28px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
+.vc .cnt{margin:0;font-size:18px;color:var(--muted)}
+.vc .cnt b{font-weight:400;font-size:36px;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+.vc .vbar{width:100%;height:14px;background:var(--ink);padding:3px}
+.vc .vbar i{display:block;height:100%;background:var(--gold);transition:width .4s steps(5,end)}
+.vc .btn{margin-top:4px;width:100%}
+.vc.mine .btn{background:#5cc23a;color:#0d3b12;box-shadow:inset 4px 4px 0 #8be05a,inset -4px -4px 0 #2f8a2a,4px 4px 0 var(--ink)}
+.vc.t1{box-shadow:inset 0 0 0 4px #f6c02c,6px 6px 0 rgba(18,13,38,.5)}.vc.t1 .rkb{background:#f6c02c;color:#3a2400}
+.vc.t2{box-shadow:inset 0 0 0 4px #c9cfe0,6px 6px 0 rgba(18,13,38,.5)}.vc.t2 .rkb{background:#c9cfe0;color:var(--ink)}
+.vc.t3{box-shadow:inset 0 0 0 4px #d08a4a,6px 6px 0 rgba(18,13,38,.5)}.vc.t3 .rkb{background:#d08a4a;color:#2a1508}
+.vc.bump{animation:bump .5s steps(4,end)}
+@keyframes bump{50%{transform:translateY(-8px)}}
+.vadd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px;padding-top:20px;border-top:4px solid var(--ink)}
+.vadd label{font-size:20px;color:var(--goldL)}
+.vadd input{font:inherit;font-size:20px;background:var(--line);color:var(--ink);border:4px solid var(--ink);padding:4px 10px;width:min(100%,280px)}
+.vadd input:focus-visible{outline:4px dashed var(--goldL);outline-offset:2px}
+.vmsg{flex-basis:100%;margin:0;font-size:18px;color:var(--goldL);min-height:1.4em}
+</style>
+<section id="v-vote" class="view page" aria-label="比賽項目投票">
+  <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>比賽項目投票</h2><span class="sample" id="vmode">示意模式：其他人的票是模擬的</span></div>
+  <div class="panel sheet">
+    <div class="vhead"><p>接下來想比什麼？每人最多投 <b id="vmax">5</b> 項，你還可以投 <b id="vleft">5</b> 票。再按一次可以取消。</p><span class="live" id="vlive">即時更新中</span></div>
+    <div class="vcards" id="vcards" aria-live="polite"></div>
+    <form class="vadd" id="vadd"><label for="vname">想比別的？</label><input id="vname" maxlength="16" placeholder="例如：桌球" autocomplete="off"><button class="btn" type="submit">新增項目</button><p class="vmsg" id="vmsg" aria-live="polite"></p></form>
+  </div>
+</section>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -248,14 +354,110 @@ function drawScene(t){
   px(bx,'#2f8a2a',bep+3,GY+1,12,1);bx.drawImage(SPR.bear[fr],bep,GY-12);
 }
 
+/* ===== 比賽項目投票 ===== */
+// Firebase 設定（從 Firebase 主控台複製）。只有放在 GitHub 網站上才會連線；在 Claude 預覽裡用示意資料
+const FIREBASE_CONFIG={apiKey:"AIzaSyAPOSO8mIBN9C8t6TRC8hQ8BeTYmj5IPsU",authDomain:"holdwin-cup.firebaseapp.com",databaseURL:"https://holdwin-cup-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"holdwin-cup",storageBucket:"holdwin-cup.firebasestorage.app",messagingSenderId:"140791502442",appId:"1:140791502442:web:af47824198a30a64721c13"};
+const LIVE=!!FIREBASE_CONFIG&&location.hostname.endsWith('github.io');
+const MAX_PICKS=5,MAX_OPTIONS=40;
+const DEFAULT_OPTIONS=['麻將','英雄聯盟','飛鏢','射箭','保齡球','反應力','問答','樂樂棒','躲避球','鬼抓人','Switch','辦公室椅競速大賽'];
+const VCACHE='holdwin-vote-cache';
+let VS={options:DEFAULT_OPTIONS.map((name,i)=>({id:'o'+(i+1),name,votes:null})),mine:[]};
+try{const c=JSON.parse(localStorage.getItem(VCACHE));if(c&&Array.isArray(c.options)&&c.options.length)VS={options:c.options,mine:c.mine||[]}}catch(e){}
+let FB=null,UID=null,optSnap=null,voteSnap=null,vStarted=false,vSlow=null;
+const setLive=t=>{$('#vlive').textContent=t};
+function fbLoad(){
+  if(FB)return FB;
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  FB=Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js')]).then(async([appM,authM,dbM])=>{
+    const app=appM.initializeApp(FIREBASE_CONFIG),cred=await authM.signInAnonymously(authM.getAuth(app));UID=cred.user.uid;
+    const db=dbM.getDatabase(app),api={db,...dbM};
+    dbM.onValue(dbM.ref(db,'.info/connected'),s=>setLive(s.val()?'即時連線中':'連線中…'));
+    dbM.onValue(dbM.ref(db,'options'),s=>{optSnap=s.val()||{};if(!s.exists())DEFAULT_OPTIONS.forEach((name,i)=>dbM.set(dbM.ref(db,'options/o'+(i+1)),{name,by:'host',t:dbM.serverTimestamp()}).catch(()=>{}));recompute()},()=>setLive('連線不穩，稍後自動重試'));
+    dbM.onValue(dbM.ref(db,'votes'),s=>{voteSnap=s.val()||{};recompute()});
+    return api;
+  });
+  FB.catch(()=>{setLive('連線失敗，請重新整理');FB=null});
+  return FB;
+}
+function recompute(){
+  if(!optSnap||!voteSnap)return;
+  clearTimeout(vSlow);
+  const count={};Object.values(voteSnap).forEach(v=>new Set(Object.values(v||{})).forEach(k=>{count[k]=(count[k]||0)+1}));
+  const ids=Object.keys(optSnap);
+  VS={options:ids.map(id=>({id,name:String(optSnap[id].name||''),votes:count[id]||0})),mine:[...new Set(Object.values(voteSnap[UID]||{}))].filter(k=>optSnap[k])};
+  try{localStorage.setItem(VCACHE,JSON.stringify(VS))}catch(e){}
+  renderVote();
+}
+const DEMO={options:[['麻將',8],['英雄聯盟',7],['飛鏢',9],['射箭',6],['保齡球',11],['反應力',4],['問答',7],['樂樂棒',5],['躲避球',8],['鬼抓人',3],['Switch',6],['辦公室椅競速大賽',10]].map(([name,votes],i)=>({id:'o'+(i+1),name,votes})),mine:[]};
+function demoShow(){VS=JSON.parse(JSON.stringify(DEMO));renderVote()}
+function demoTick(){const o=DEMO.options[Math.floor(Math.random()*DEMO.options.length)];if(Math.random()<.8)o.votes++;else if(o.votes>1)o.votes--;demoShow()}
+function renderVote(){
+  const box=$('#vcards'),opts=[...VS.options].sort((a,b)=>(b.votes||0)-(a.votes||0)||a.name.localeCompare(b.name)),max=Math.max(1,...opts.map(o=>o.votes||0));
+  const before=new Map([...box.children].map(el=>[el.dataset.id,{r:el.getBoundingClientRect(),v:el.dataset.v}]));
+  const keep=new Set();
+  opts.forEach(o=>{
+    keep.add(o.id);let el=[...box.children].find(x=>x.dataset.id===o.id);
+    if(!el){el=document.createElement('article');el.className='vc';el.dataset.id=o.id;el.innerHTML='<span class="rkb"></span><h4></h4><p class="cnt"><b></b> 票</p><div class="vbar"><i></i></div><button class="btn" type="button"></button>';el.querySelector('button').addEventListener('click',()=>castVote(el.dataset.id))}
+    const known=o.votes!=null,rank=1+opts.filter(x=>(x.votes||0)>(o.votes||0)).length,mine=VS.mine.includes(o.id);
+    el.className='vc'+(known&&rank<=3&&o.votes>0?' t'+rank:'')+(mine?' mine':'');
+    el.querySelector('.rkb').textContent=known?'#'+rank:'#–';el.querySelector('h4').textContent=o.name;el.querySelector('.cnt b').textContent=known?o.votes:'…';
+    el.querySelector('.vbar i').style.width=(known?o.votes/max*100:0)+'%';
+    const bt=el.querySelector('button');bt.textContent=mine?'✓ 已投':'投一票';bt.setAttribute('aria-pressed',mine);bt.setAttribute('aria-label',`${o.name}，${known?o.votes+' 票':'票數載入中'}，${mine?'已投，再按取消':'投一票'}`);
+    const was=before.get(o.id);el.dataset.v=o.votes;box.appendChild(el);
+    if(known&&was&&was.v!=='null'&&String(was.v)!==String(o.votes)&&!reduced){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+  });
+  [...box.children].forEach(el=>{if(!keep.has(el.dataset.id))el.remove()});
+  if(!reduced)[...box.children].forEach(el=>{const a=before.get(el.dataset.id);if(!a)return;const b=el.getBoundingClientRect(),dx=a.r.left-b.left,dy=a.r.top-b.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:600,easing:'steps(8,end)'})});
+  $('#vmax').textContent=MAX_PICKS;$('#vleft').textContent=Math.max(0,MAX_PICKS-VS.mine.length);
+}
+const SLOTS=['s1','s2','s3','s4','s5'];
+function slotUpdate(id,remove){
+  const cur=(voteSnap||{})[UID]||{},upd={};
+  if(remove){Object.entries(cur).forEach(([k,v])=>{if(v===id)upd[k]=null});return upd}
+  Object.entries(cur).forEach(([k,v])=>{if(!optSnap[v])upd[k]=null});
+  const used=new Set(Object.entries(cur).filter(([k,v])=>optSnap[v]).map(([k])=>k)),slot=SLOTS.find(k=>!used.has(k));
+  if(!slot)return null;upd[slot]=id;return upd;
+}
+async function castVote(id){
+  const mine=VS.mine.includes(id);
+  if(!mine&&VS.mine.length>=MAX_PICKS){sfx.no();$('#vmsg').textContent=`每人最多投 ${MAX_PICKS} 項，先取消一項再投。`;return}
+  $('#vmsg').textContent='';sfx.sel();
+  if(!LIVE){const d=DEMO,o=d.options.find(x=>x.id===id);if(o){if(mine){d.mine=d.mine.filter(x=>x!==id);o.votes--}else{d.mine.push(id);o.votes++}}demoShow();return}
+  try{
+    const f=await fbLoad();if(!UID)return;
+    const upd=slotUpdate(id,mine);if(!upd){$('#vmsg').textContent=`每人最多投 ${MAX_PICKS} 項，先取消一項再投。`;return}
+    await f.update(f.ref(f.db,'votes/'+UID),upd);
+  }catch(e){$('#vmsg').textContent='沒有投成功，請再按一次。'}
+}
+$('#vadd').addEventListener('submit',async e=>{
+  e.preventDefault();const inp=$('#vname'),name=inp.value.replace(/<[^>]*>/g,'').replace(/[<>"'`]/g,'').replace(/^[=+\-@]+/,'').replace(/\s+/g,' ').trim();
+  if(!name){$('#vmsg').textContent='先輸入項目名稱。';inp.focus();return}
+  if(name.length>16){$('#vmsg').textContent='名稱最多 16 個字。';return}
+  if(VS.options.some(x=>x.name.toLowerCase()===name.toLowerCase())){$('#vmsg').textContent=`「${name}」已經在投票裡了。`;return}
+  if(VS.options.length>=MAX_OPTIONS){$('#vmsg').textContent='項目已經很多了，請先投現有的項目。';return}
+  sfx.sel();inp.value='';const got=VS.mine.length<MAX_PICKS;
+  if(!LIVE){const o={id:'o'+(DEMO.options.length+1),name,votes:got?1:0};DEMO.options.push(o);if(got)DEMO.mine.push(o.id);demoShow()}
+  else{try{const f=await fbLoad(),r=f.push(f.ref(f.db,'options'));await f.set(r,{name,by:UID,t:f.serverTimestamp()});const upd=got&&slotUpdate(r.key,false);if(upd)await f.update(f.ref(f.db,'votes/'+UID),upd)}catch(err){$('#vmsg').textContent='沒有新增成功，請再試一次。';return}}
+  $('#vmsg').textContent=got?`已新增「${name}」，並幫你投了一票。`:`已新增「${name}」。你的 ${MAX_PICKS} 票用完了，想投它要先取消一項。`;
+});
+$('#vmode').hidden=LIVE;
+function startVote(){
+  renderVote();
+  if(!LIVE){demoShow();setLive('示意模式');if(!vStarted){vStarted=true;setInterval(()=>{if(document.body.dataset.view==='vote'&&document.visibilityState==='visible')demoTick()},2500)}return}
+  if(!optSnap){setLive('連線中…');clearTimeout(vSlow);vSlow=setTimeout(()=>{if(!optSnap)setLive('連線較慢，稍等一下…')},3000)}
+  fbLoad();
+}
+
+const RENDER={vote:startVote};
 /* ===== 畫面切換 ===== */
-const VIEWS=['title','menu'];
+const VIEWS=['title','menu','vote'];
 function go(v){
   if(!VIEWS.includes(v))v='title';
   for(const n of VIEWS)$('#v-'+n).classList.toggle('on',n===v);
   document.body.dataset.view=v;
   const h=v==='title'?'':'#'+v;if(location.hash!==h&&!(h===''&&location.hash==='')){try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){location.hash=h}}
   if(v==='menu')setTimeout(()=>$('#v-menu .mi').focus(),0);
+  if(RENDER[v]){RENDER[v]();scrollTo(0,0)}
 }
 
 /* ===== 其他按鈕與鍵盤 ===== */
@@ -269,6 +471,8 @@ const fsb=$('#fs');if(!document.fullscreenEnabled)fsb.hidden=true;
 fsb.addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{fsb.hidden=true})}catch(e){fsb.hidden=true}});
 document.addEventListener('keydown',e=>{
   const v=document.body.dataset.view;
+  if(e.key==='Escape'&&RENDER[v]&&e.target.tagName!=='INPUT'){go('menu');return}
+  if(e.target.tagName==='INPUT')return;
   if(v==='title'&&(e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){e.preventDefault();sfx.sel();go('menu')}
   if(v==='menu'&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const it=[...document.querySelectorAll('#v-menu .mi')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus();sfx.blip()}
 });
