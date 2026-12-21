@@ -34,6 +34,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 .hud .mid span b{color:var(--goldL);font-weight:400}
 .hud .tools{display:flex;gap:12px;margin-left:auto}
 .chipbtn{background:var(--panel);border:4px solid var(--ink);box-shadow:inset 3px 3px 0 var(--panel2);padding:4px 12px;font-size:18px;text-shadow:none}
+.chipbtn{white-space:nowrap}
+@media(max-width:520px){.hud{gap:8px}.chipbtn{padding:2px 7px;font-size:15px;border-width:3px}}
 body:not([data-view=title]) .hud .mid{visibility:hidden}
 body[data-view=title] .hud .home{visibility:hidden}
 @media(max-width:700px){.hud .mid{display:none}.hud{position:absolute}}
@@ -41,7 +43,8 @@ body[data-view=title] .hud .home{visibility:hidden}
 <header class="hud">
   <button class="home" id="home" aria-label="回標題畫面">宏穩盃</button>
   <div class="tools">
-    <button class="chipbtn" id="snd" aria-pressed="false">♪ 音效 關</button>
+    <button class="chipbtn" id="mus" aria-pressed="false">♪ 音樂 關</button>
+    <button class="chipbtn" id="snd" aria-pressed="false">音效 關</button>
     <button class="chipbtn" id="fs">全螢幕</button>
   </div>
 </header>
@@ -337,7 +340,7 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
 <section id="v-vote" class="view page" aria-label="比賽項目投票">
   <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>比賽項目投票</h2><span class="sample" id="vmode">示意模式：其他人的票是模擬的</span></div>
   <div class="panel sheet">
-    <div class="vhead"><p>接下來想比什麼？每人最多投 <b id="vmax">5</b> 項，你還可以投 <b id="vleft">5</b> 票。再按一次可以取消。</p><span class="live" id="vlive">即時更新中</span><button class="qr" id="qrBtn" type="button" aria-label="放大投票頁的 QR code"><svg class="qrsvg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="投票頁 QR code：https://reytai-hldwn.github.io/holdwincup/#vote"><rect width="37" height="37" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h2v1h-2zM23 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM19 4h6v1h-6zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM17 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h4v1h-4zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h2v1h-2zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h3v1h-3zM16 9h1v1h-1zM24 9h2v1h-2zM2 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM17 10h1v1h-1zM19 10h1v1h-1zM26 10h3v1h-3zM31 10h3v1h-3zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM16 11h2v1h-2zM20 11h3v1h-3zM24 11h2v1h-2zM30 11h3v1h-3zM2 12h1v1h-1zM4 12h7v1h-7zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h2v1h-2zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM21 13h2v1h-2zM27 13h8v1h-8zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h3v1h-3zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h2v1h-2zM2 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h2v1h-2zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h3v1h-3zM31 15h1v1h-1zM33 15h2v1h-2zM2 16h2v1h-2zM6 16h4v1h-4zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM27 16h4v1h-4zM32 16h2v1h-2zM2 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h1v1h-1zM4 18h2v1h-2zM7 18h3v1h-3zM11 18h1v1h-1zM13 18h3v1h-3zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h1v1h-1zM12 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h5v1h-5zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM17 21h1v1h-1zM19 21h4v1h-4zM24 21h1v1h-1zM26 21h2v1h-2zM30 21h3v1h-3zM2 22h7v1h-7zM15 22h4v1h-4zM22 22h2v1h-2zM25 22h3v1h-3zM29 22h3v1h-3zM34 22h1v1h-1zM2 23h3v1h-3zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h6v1h-6zM29 23h4v1h-4zM2 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM22 24h2v1h-2zM32 24h2v1h-2zM2 25h1v1h-1zM6 25h1v1h-1zM9 25h2v1h-2zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM30 25h5v1h-5zM2 26h3v1h-3zM8 26h3v1h-3zM12 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM26 26h5v1h-5zM10 27h2v1h-2zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h3v1h-3zM25 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM24 29h3v1h-3zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM11 30h4v1h-4zM16 30h2v1h-2zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h6v1h-6zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h2v1h-2zM25 31h3v1h-3zM29 31h4v1h-4zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM12 32h1v1h-1zM15 32h2v1h-2zM18 32h3v1h-3zM22 32h2v1h-2zM26 32h2v1h-2zM29 32h2v1h-2zM33 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM16 33h3v1h-3zM20 33h3v1h-3zM29 33h4v1h-4zM2 34h7v1h-7zM10 34h2v1h-2zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z" fill="#120d26"/></svg><span>手機掃這裡投票</span></button></div>
+    <div class="vhead"><p>接下來想比什麼？每人最多投 <b id="vmax">10</b> 項，你還可以投 <b id="vleft">10</b> 票。再按一次可以取消。</p><span class="live" id="vlive">即時更新中</span><button class="qr" id="qrBtn" type="button" aria-label="放大投票頁的 QR code"><svg class="qrsvg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="投票頁 QR code：https://reytai-hldwn.github.io/holdwincup/#vote"><rect width="37" height="37" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h2v1h-2zM23 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM19 4h6v1h-6zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM17 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h4v1h-4zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h2v1h-2zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h3v1h-3zM16 9h1v1h-1zM24 9h2v1h-2zM2 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM17 10h1v1h-1zM19 10h1v1h-1zM26 10h3v1h-3zM31 10h3v1h-3zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM16 11h2v1h-2zM20 11h3v1h-3zM24 11h2v1h-2zM30 11h3v1h-3zM2 12h1v1h-1zM4 12h7v1h-7zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h2v1h-2zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM21 13h2v1h-2zM27 13h8v1h-8zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h3v1h-3zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h2v1h-2zM2 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h2v1h-2zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h3v1h-3zM31 15h1v1h-1zM33 15h2v1h-2zM2 16h2v1h-2zM6 16h4v1h-4zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM27 16h4v1h-4zM32 16h2v1h-2zM2 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h1v1h-1zM4 18h2v1h-2zM7 18h3v1h-3zM11 18h1v1h-1zM13 18h3v1h-3zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h1v1h-1zM12 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h5v1h-5zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM17 21h1v1h-1zM19 21h4v1h-4zM24 21h1v1h-1zM26 21h2v1h-2zM30 21h3v1h-3zM2 22h7v1h-7zM15 22h4v1h-4zM22 22h2v1h-2zM25 22h3v1h-3zM29 22h3v1h-3zM34 22h1v1h-1zM2 23h3v1h-3zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h6v1h-6zM29 23h4v1h-4zM2 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM22 24h2v1h-2zM32 24h2v1h-2zM2 25h1v1h-1zM6 25h1v1h-1zM9 25h2v1h-2zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM30 25h5v1h-5zM2 26h3v1h-3zM8 26h3v1h-3zM12 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM26 26h5v1h-5zM10 27h2v1h-2zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h3v1h-3zM25 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM24 29h3v1h-3zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM11 30h4v1h-4zM16 30h2v1h-2zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h6v1h-6zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h2v1h-2zM25 31h3v1h-3zM29 31h4v1h-4zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM12 32h1v1h-1zM15 32h2v1h-2zM18 32h3v1h-3zM22 32h2v1h-2zM26 32h2v1h-2zM29 32h2v1h-2zM33 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM16 33h3v1h-3zM20 33h3v1h-3zM29 33h4v1h-4zM2 34h7v1h-7zM10 34h2v1h-2zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z" fill="#120d26"/></svg><span>手機掃這裡投票</span></button></div>
     <div class="vcards" id="vcards" aria-live="polite"></div>
     <form class="vadd" id="vadd"><label for="vname">想比別的？</label><input id="vname" maxlength="16" placeholder="例如：桌球" autocomplete="off"><button class="btn" type="submit">新增項目</button><p class="vmsg" id="vmsg" aria-live="polite"></p></form>
   </div>
@@ -420,7 +423,7 @@ const sfx={
   fan:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.13,i*.1));tone(1047,.45,.42,'square',.045);tone(1319,.45,.42,'square',.03)},
   no:()=>tone(150,.15,0,'square',.05)
 };
-function setSound(on){soundOn=on;try{localStorage.setItem('hongwen-sound',on?'1':'0')}catch(e){}const b=$('#snd');b.textContent=on?'♪ 音效 開':'♪ 音效 關';b.setAttribute('aria-pressed',on)}
+function setSound(on){soundOn=on;try{localStorage.setItem('hongwen-sound',on?'1':'0')}catch(e){}const b=$('#snd');b.textContent=on?'音效 開':'音效 關';b.setAttribute('aria-pressed',on)}
 
 /* ===== 像素背景 ===== */
 const bg=$('#bg'),bx=bg.getContext('2d'),fx=$('#fx'),fxx=fx.getContext('2d');
@@ -574,7 +577,7 @@ function drawScene(t){
 // Firebase 設定（從 Firebase 主控台複製）。只有放在 GitHub 網站上才會連線；在 Claude 預覽裡用示意資料
 const FIREBASE_CONFIG={apiKey:"AIzaSyAPOSO8mIBN9C8t6TRC8hQ8BeTYmj5IPsU",authDomain:"holdwin-cup.firebaseapp.com",databaseURL:"https://holdwin-cup-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"holdwin-cup",storageBucket:"holdwin-cup.firebasestorage.app",messagingSenderId:"140791502442",appId:"1:140791502442:web:af47824198a30a64721c13"};
 const LIVE=!!FIREBASE_CONFIG&&location.hostname.endsWith('github.io');
-const MAX_PICKS=5,MAX_OPTIONS=40;
+const MAX_PICKS=10,MAX_OPTIONS=40;
 const DEFAULT_OPTIONS=['麻將','英雄聯盟','飛鏢','射箭','保齡球','反應力','問答','樂樂棒','躲避球','鬼抓人','Switch','辦公室椅競速大賽','德州撲克'];
 const VCACHE='holdwin-vote-cache';
 let VS={options:DEFAULT_OPTIONS.map((name,i)=>({id:'o'+(i+1),name,votes:null})),mine:[]};
@@ -626,7 +629,7 @@ function renderVote(){
   if(!reduced)[...box.children].forEach(el=>{const a=before.get(el.dataset.id);if(!a)return;const b=el.getBoundingClientRect(),dx=a.r.left-b.left,dy=a.r.top-b.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:600,easing:'steps(8,end)'})});
   $('#vmax').textContent=MAX_PICKS;$('#vleft').textContent=Math.max(0,MAX_PICKS-VS.mine.length);
 }
-const SLOTS=['s1','s2','s3','s4','s5'];
+const SLOTS=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
 function slotUpdate(id,remove){
   const cur=(voteSnap||{})[UID]||{},upd={};
   if(remove){Object.entries(cur).forEach(([k,v])=>{if(v===id)upd[k]=null});return upd}
@@ -671,7 +674,7 @@ function startVote(){
 const DATA={
   opening:{label:'2027.01 盛大開賽',date:null},
   news:[
-    {date:'2026-12-18',title:'比賽項目投票開跑',body:'4–6 月要比什麼由大家決定！每人最多投 5 項，也可以新增想比的項目。',open:'vote',more:'去投票 →'},
+    {date:'2026-12-18',title:'比賽項目投票開跑',body:'4–6 月要比什麼由大家決定！每人最多投 10 項，也可以新增想比的項目。',open:'vote',more:'去投票 →'},
     {date:'2026-12-18',title:'2027.01 盛大開賽',body:'日期即將公布。',open:'teaser',pin:true}
   ],
   groups:[]
@@ -756,6 +759,147 @@ function drawFx(dt){
   parts=parts.filter(p=>p.life>0&&p.y<H+10);
 }
 
+/* ===== 背景配樂（原創 8-bit，WebAudio 即時合成） =====
+   每首歌：bpm、bars（小節數）、loop（是否循環）、then（播完接哪首）
+   tracks：每軌一串以空白分隔的格子；div＝一格幾個十六分音符（2＝八分音符、4＝四分音符）
+   音符格：C5、F#4、Bb3；「-」延長上一個音；「.」休止
+   鼓格：k＝大鼓、s＝小鼓、h＝踩鈸，可以組合（例如 kh）；「.」休止 */
+const SONGS={
+  /* 主題曲：C 大調，輕快冒險 */
+  themeA:{bpm:144,bars:8,loop:true,tracks:{
+    lead:{inst:'pulse',div:2,v:.05,notes:`
+      C5 - E5 G5 - E5 G5 C6   B5 - G5 - D5 - G5 B5   A5 - E5 A5 C6 - B5 A5   G5 - F5 - A5 - G5 F5
+      E5 - G5 C6 - G5 E5 G5   D5 - B4 D5 G5 - F5 D5   A5 - C6 A5 F5 - G5 A5   G5 - - - D5 - B4 -`},
+    harm:{inst:'square',div:2,v:.022,notes:`
+      . E4 . G4 . E4 . G4   . D4 . G4 . D4 . G4   . C4 . E4 . C4 . E4   . A3 . C4 . A3 . C4
+      . E4 . G4 . E4 . G4   . D4 . G4 . D4 . B3   . A3 . C4 . A3 . F4   . B3 . D4 . B3 . D4`},
+    bass:{inst:'tri',div:2,v:.11,notes:`
+      C3 . C4 . C3 . C4 .   G2 . G3 . G2 . G3 .   A2 . A3 . A2 . A3 .   F2 . F3 . F2 . F3 .
+      C3 . C4 . C3 . C4 .   G2 . G3 . G2 . G3 .   F2 . F3 . F2 . F3 .   G2 . G3 . B2 . D3 .`},
+    drum:{inst:'drum',div:1,v:1,notes:`
+      k . h . s . h . k . h k s . h .   k . h . s . h . k . h k s . h .   k . h . s . h . k . h k s . h .   k . h . s . h . k . h k s . h .
+      k . h . s . h . k . h k s . h .   k . h . s . h . k . h k s . h .   k . h . s . h . k . h k s . h .   k . h . s . s . s s s . s s s s`}
+  }},
+  /* 抽籤曲：A 小調，緊張的鼓聲 */
+  draw:{bpm:120,bars:4,loop:true,tracks:{
+    bass:{inst:'tri',div:1,v:.12,notes:`
+      A2 . A2 . A2 . A2 . C3 . A2 . E3 . D3 .   A2 . A2 . A2 . A2 . G2 . G2 . G#2 . B2 .
+      A2 . A2 . A2 . A2 . C3 . A2 . E3 . D3 .   A2 . A2 . A2 . A2 . F2 . F2 . E2 . G#2 .`},
+    harm:{inst:'square',div:4,v:.02,notes:`
+      A3 . E4 .   A3 . E4 .   A3 . F4 .   E4 . D#4 .`},
+    lead:{inst:'pulse',div:2,v:.035,notes:`
+      . . . . E5 - - -   . . . . F5 - E5 -   . . . . E5 - - -   . . D5 - C5 - B4 -`},
+    drum:{inst:'drum',div:1,v:.9,notes:`
+      kh h h h sh h h h kh h h h sh h sh sh   kh h h kh sh h h h kh h kh h sh sh sh sh
+      kh h h h sh h h h kh h h h sh h sh sh   kh h kh h sh h kh h sh sh sh sh sh sh sh sh`}
+  }},
+  /* 老闆揭曉：勝利短曲（播一次，接回主題曲） */
+  win:{bpm:150,bars:2,loop:false,then:'theme',tracks:{
+    lead:{inst:'pulse',div:1,v:.055,notes:`
+      C5 . E5 . G5 . C6 . E6 - - - D6 - - -   C6 - - - - - - - - - - - . . . .`},
+    harm:{inst:'square',div:1,v:.03,notes:`
+      E4 . G4 . C5 . E5 . G5 - - - F5 - - -   E5 - - - - - - - - - - - . . . .`},
+    bass:{inst:'tri',div:1,v:.12,notes:`
+      C3 - - - - - - - G2 - - - - - - -   C3 - - - - - - - - - - - . . . .`},
+    drum:{inst:'drum',div:1,v:1,notes:`
+      k . s . k . s . k k s s k k s s   ks . . . . . . . . . . . . . . .`}
+  }}
+};
+SONGS.theme=SONGS.themeA;
+
+const MUSIC=(()=>{
+  const MVOL=.45;   /* 配樂整體音量：比音效小聲 */
+  let ctx=null,out=null,noise=null,pw=null,timer=null,cur=null,curName='',tick=0,nextT=0,on=false;
+  const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const freq=n=>{const m=/^([A-G])([#b]?)(\d)$/.exec(n);if(!m)return 0;const k=SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+(+m[3]+1)*12;return 440*Math.pow(2,(k-69)/12)};
+  /* 把每一軌整理成「第幾個十六分音符開始、長多久」 */
+  function compile(song){
+    const len=song.bars*16,ev=[];
+    for(const [name,t] of Object.entries(song.tracks)){
+      const cells=t.notes.trim().split(/\s+/);
+      if(cells.length*t.div!==len)throw new Error(name+' 長度不對：'+cells.length*t.div+' / '+len);
+      cells.forEach((c,i)=>{
+        if(c==='.'||c==='-')return;
+        if(t.inst==='drum'){for(const ch of c)ev.push({at:i*t.div,inst:'drum',kind:ch,v:t.v});return}
+        let n=1;while(cells[i+n]==='-')n++;
+        ev.push({at:i*t.div,inst:t.inst,f:freq(c),dur:n*t.div,v:t.v});
+      });
+    }
+    const byTick=Array.from({length:len},()=>[]);ev.forEach(e=>byTick[e.at].push(e));
+    return {len,byTick,sixteenth:60/song.bpm/4,loop:song.loop,then:song.then};
+  }
+  const COMPILED={};
+  const get=name=>COMPILED[name]||(COMPILED[name]=compile(SONGS[name]));
+  function setup(c){
+    const o=c.createGain();o.gain.value=MVOL;
+    const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+    o.connect(comp).connect(c.destination);
+    const b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const N=32,re=new Float32Array(N),im=new Float32Array(N);for(let k=1;k<N;k++)im[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*.25)*2;
+    return {out:o,noise:b,pw:c.createPeriodicWave(re,im)};
+  }
+  function note(c,dst,e,t,sixteenth,PW){
+    const o=c.createOscillator(),g=c.createGain(),d=e.dur*sixteenth;
+    if(e.inst==='pulse')o.setPeriodicWave(PW);else o.type=e.inst==='tri'?'triangle':'square';
+    o.frequency.setValueAtTime(e.f,t);
+    const rel=Math.min(.06,d*.3),sus=e.inst==='tri'?e.v:e.v*.7;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(e.v,t+.005);g.gain.linearRampToValueAtTime(sus,t+.06);
+    g.gain.setValueAtTime(sus,t+Math.max(.06,d-rel));g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(g).connect(dst);o.start(t);o.stop(t+d+.02);
+  }
+  function drum(c,dst,e,t,NB){
+    const v=e.v;
+    if(e.kind==='k'){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.3*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(dst);o.start(t);o.stop(t+.16);return}
+    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=NB;
+    if(e.kind==='s'){f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;g.gain.setValueAtTime(.16*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12)}
+    else{f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.05*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.035)}
+    s.connect(f).connect(g).connect(dst);s.start(t);s.stop(t+.13);
+  }
+  function playTick(c,dst,song,i,t,NB,PW){for(const e of song.byTick[i])e.inst==='drum'?drum(c,dst,e,t,NB):note(c,dst,e,t,song.sixteenth,PW)}
+  function pump(){
+    if(!cur)return;
+    while(nextT<ctx.currentTime+.2){
+      playTick(ctx,out,cur,tick,nextT,noise,pw);
+      nextT+=cur.sixteenth;tick++;
+      if(tick>=cur.len){if(cur.loop)tick=0;else{const nx=cur.then;cur=null;if(nx)start(nx,nextT);return}}
+    }
+  }
+  function start(name,at){
+    if(!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)();const s=setup(ctx);out=s.out;noise=s.noise;pw=s.pw}catch(e){return}}
+    if(ctx.state==='suspended')ctx.resume();
+    cur=get(name);curName=name;tick=0;nextT=Math.max(at||0,ctx.currentTime+.06);
+    if(!timer)timer=setInterval(pump,40);pump();
+  }
+  return {
+    get on(){return on},get playing(){return curName},
+    /* 切換曲子：同一首就不重來 */
+    play(name){if(!on)return;if(curName===name&&cur)return;fade(()=>start(name))},
+    stop(){cur=null;curName='';},
+    setOn(v){on=v;if(!v){this.stop();if(out&&ctx)out.gain.setTargetAtTime(MVOL,ctx.currentTime,.01)}},
+    /* 離線算出一段波形（測試用） */
+    async render(name,seconds,rate=22050){
+      const c=new OfflineAudioContext(1,Math.ceil(seconds*rate),rate),s=setup(c),song=get(name);
+      let t=0,i=0;while(t<seconds){playTick(c,s.out,song,i,t,s.noise,s.pw);t+=song.sixteenth;i++;if(i>=song.len){if(song.loop)i=0;else break}}
+      return c.startRendering();
+    }
+  };
+  function fade(fn){
+    if(!ctx||!cur){fn();return}
+    const g=out.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.25);
+    cur=null;setTimeout(()=>{const n=ctx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(MVOL,n+.05);fn()},280);
+  }
+})();
+
+/* 配樂開關：開著的話，畫面切換時自動換曲 */
+let musicOn=false;try{musicOn=localStorage.getItem('hongwen-music')==='1'}catch(e){}
+const musicFor=v=>v==='draw'?'draw':'theme';
+function syncMusic(){if(musicOn)MUSIC.play(musicFor(document.body.dataset.view))}
+function setMusic(on,start){musicOn=on;try{localStorage.setItem('hongwen-music',on?'1':'0')}catch(e){}const b=$('#mus');b.textContent=on?'♪ 音樂 開':'♪ 音樂 關';b.setAttribute('aria-pressed',on);if(start!==false){MUSIC.setOn(on);syncMusic()}}
+/* 瀏覽器規定要先點一下才能出聲：上次開著的話，第一次點畫面或按鍵時開始播 */
+function firstGesture(){removeEventListener('pointerdown',firstGesture,true);removeEventListener('keydown',firstGesture,true);if(musicOn&&!MUSIC.on){MUSIC.setOn(true);syncMusic()}}
+addEventListener('pointerdown',firstGesture,true);addEventListener('keydown',firstGesture,true);
+window.__music=()=>({on:MUSIC.on,playing:MUSIC.playing});   /* 給測試看目前播哪首 */
+
 /* ===== 畫面切換 ===== */
 const VIEWS=['title','menu','teaser','news','draw','vote'];
 const RENDER={teaser:renderTeaser,news:renderNews,vote:startVote,draw:()=>{renderAll();if(!busy)say(idleLine())}};
@@ -767,6 +911,7 @@ function go(v){
   const h=v==='title'?'':'#'+v;if(location.hash!==h&&!(h===''&&location.hash==='')){try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){location.hash=h}}
   if(v==='menu')setTimeout(()=>$('#v-menu .mi').focus(),0);
   if(RENDER[v]){RENDER[v]();scrollTo(0,0)}
+  syncMusic();
 }
 
 /* ===== 抽籤介面 ===== */
@@ -829,7 +974,7 @@ async function runDraw(){
   lastId=p.id;setHat('think');sfx.roll(reduced?4:44);$('#who').textContent='';
   for(let i=0;i<BOSS_LINES.length;i++){await say(BOSS_LINES[i],(i+1)/(BOSS_LINES.length+1));await sleep(reduced?150:900)}
   await say('就決定是……',1);await sleep(reduced?150:800);
-  setHat('reveal');sfx.fan();burst(g);renderAll();
+  setHat('reveal');sfx.fan();if(musicOn)MUSIC.play('win');burst(g);renderAll();
   const card=$('#rvCard');card.style.setProperty('--g',gColor(g));
   $('#rvN').textContent=p.label;$('#rvG').textContent=g+' 組';
   $('#next').textContent='看分組結果 →';
@@ -873,6 +1018,7 @@ $('#home').addEventListener('click',()=>go('title'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx.blip();go(b.dataset.go)}});
 document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>{sfx.no();$('#mtoast').textContent=`「${b.firstElementChild.nextSibling.textContent.trim()}」即將開放，敬請期待！`}));
 $('#snd').addEventListener('click',()=>{setSound(!soundOn);sfx.sel()});
+$('#mus').addEventListener('click',()=>setMusic(!musicOn));
 const fsb=$('#fs');if(!document.fullscreenEnabled)fsb.hidden=true;
 fsb.addEventListener('click',()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{fsb.hidden=true})}catch(e){fsb.hidden=true}});
 document.addEventListener('keydown',e=>{
@@ -891,7 +1037,7 @@ document.addEventListener('keydown',e=>{
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
 /* ===== 啟動 ===== */
-setSound(soundOn);
+setSound(soundOn);setMusic(musicOn,false);
 let lastT=0,lastBg=0;
 function loop(ts){
   const t=ts/1000,dt=Math.min(.05,t-lastT||0);lastT=t;
