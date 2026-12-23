@@ -24,7 +24,6 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<button id="attract" aria-label="點一下開始"></button>
 
 <style>
 .hud{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 16px;text-shadow:3px 3px 0 var(--ink);pointer-events:none}
@@ -297,7 +296,7 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
       <p class="who" id="who"></p>
       <div class="ctrl">
         <button class="btn dark sm" id="skip" hidden>跳過動畫</button>
-        <button class="btn big" id="seeAll" hidden>看分組結果</button>
+        <button class="btn big" id="replay" hidden>重播抽籤</button>
       </div>
     </div>
     <div class="panel">
@@ -305,7 +304,6 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
       <div class="groups" id="groups"></div>
     </div>
   </div>
-  <button class="btn dark sm gear" id="adminBtn">主辦人工具</button>
 </section>
 
 <style>
@@ -354,28 +352,6 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
     <button class="btn" id="next">下一位 →</button>
   </div>
 </div>
-<div class="modal" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneT">
-  <div class="panel done">
-    <h2 id="doneT">分組完成！</h2>
-    <p class="empty">各組請討論組名，決定後告訴主辦人。</p>
-    <div class="groups" id="doneGroups"></div>
-    <div class="adm"><div class="row"><button class="btn sm" id="copy2">複製分組結果</button><button class="btn dark sm" id="closeDone">關閉</button></div><p class="amsg" id="dmsg" aria-live="polite"></p></div>
-  </div>
-</div>
-<div class="modal" id="admin" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
-  <div class="panel adm">
-    <h3 id="admT">主辦人工具</h3>
-    <p>結果會自動存在這台電腦的瀏覽器裡，重新整理不會不見。</p>
-    <div class="row">
-      <button class="btn sm" id="copy">複製分組結果</button>
-      <button class="btn dark sm" id="undo">撤銷老闆的抽籤</button>
-      <button class="btn dark sm" id="reset">重設全部</button>
-    </div>
-    <textarea id="out" readonly hidden aria-label="分組結果文字"></textarea>
-    <p class="amsg" id="amsg" aria-live="polite"></p>
-    <div class="row"><button class="btn dark sm" id="aclose">關閉</button></div>
-  </div>
-</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
@@ -385,8 +361,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ===== 分組（40 人的分組已公布；老闆現場隨機抽） ===== */
-const DRAW_MODE='live';
-const RESULT=[["Don T.", "it", "A"], ["Eric L.", "it", "A"], ["Ian H.", "it", "A"], ["Joe W.", "it", "A"], ["Lucas H.", "it", "A"], ["Tim L.", "it", "A"], ["Daniel L.", "tr", "A"], ["Jackson C.", "tr", "A"], ["Tina C.", "tr", "A"], ["Rose W.", "ad", "A"], ["Hardy C.", "it", "B"], ["Kelly K.", "it", "B"], ["Loren L.", "it", "B"], ["Novem T.", "it", "B"], ["Raymond L.", "it", "B"], ["James W.", "tr", "B"], ["Leo H.", "tr", "B"], ["Matthew C.", "tr", "B"], ["Bonnie L.", "ad", "B"], ["Rey T.", "ad", "B"], ["Jack H.", "it", "C"], ["Jerry H.", "it", "C"], ["Jimmy L.", "it", "C"], ["Sam H.", "it", "C"], ["Ventus T.", "it", "C"], ["Eric C.", "tr", "C"], ["Jack C.", "tr", "C"], ["Josh C.", "tr", "C"], ["Colin C.", "tr", "C"], ["Anna H.", "ad", "C"], ["Engle L.", "it", "D"], ["Jess C.", "it", "D"], ["Joy L.", "it", "D"], ["Lei C.", "it", "D"], ["MK H.", "it", "D"], ["Uren Y.", "it", "D"], ["Danny C.", "tr", "D"], ["Ken C.", "tr", "D"], ["Ryan W.", "tr", "D"], ["Sophie L.", "ad", "D"], ["Johnson C.", "boss", null]];
+const DRAW_MODE='result';
+const RESULT=[["Don T.", "it", "A"], ["Eric L.", "it", "A"], ["Ian H.", "it", "A"], ["Joe W.", "it", "A"], ["Lucas H.", "it", "A"], ["Tim L.", "it", "A"], ["Daniel L.", "tr", "A"], ["Jackson C.", "tr", "A"], ["Tina C.", "tr", "A"], ["Rose W.", "ad", "A"], ["Hardy C.", "it", "B"], ["Kelly K.", "it", "B"], ["Loren L.", "it", "B"], ["Novem T.", "it", "B"], ["Raymond L.", "it", "B"], ["James W.", "tr", "B"], ["Leo H.", "tr", "B"], ["Matthew C.", "tr", "B"], ["Bonnie L.", "ad", "B"], ["Rey T.", "ad", "B"], ["Jack H.", "it", "C"], ["Jerry H.", "it", "C"], ["Jimmy L.", "it", "C"], ["Sam H.", "it", "C"], ["Ventus T.", "it", "C"], ["Eric C.", "tr", "C"], ["Jack C.", "tr", "C"], ["Josh C.", "tr", "C"], ["Colin C.", "tr", "C"], ["Anna H.", "ad", "C"], ["Engle L.", "it", "D"], ["Jess C.", "it", "D"], ["Joy L.", "it", "D"], ["Lei C.", "it", "D"], ["MK H.", "it", "D"], ["Uren Y.", "it", "D"], ["Danny C.", "tr", "D"], ["Ken C.", "tr", "D"], ["Ryan W.", "tr", "D"], ["Sophie L.", "ad", "D"], ["Johnson C.", "boss", "B"]];
 const TAG_OF={"Colin C.": "研究", "Ryan W.": "研究"};
 const DEPTS=[{id:'it',name:'資訊部',tag:'資訊'},{id:'tr',name:'交易＋研究部',tag:'交易'},{id:'ad',name:'行政部',tag:'行政'},{id:'boss',name:'老闆',tag:'老闆',finale:true}];
 const GROUPS=[{id:'A',c:'#e5483d'},{id:'B',c:'#3d7ee5'},{id:'C',c:'#2f9e48'},{id:'D',c:'#e0a21a'}];
@@ -396,18 +372,11 @@ const TOTAL=PEOPLE.length, REG=PEOPLE.filter(p=>!p.finale).length;
 const deptOf=id=>DEPTS.find(d=>d.id===id);
 const gColor=g=>GROUPS.find(x=>x.id===g).c;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={results:PEOPLE.filter(p=>!p.finale).concat(PEOPLE.filter(p=>p.finale)).map(p=>({id:p.id,g:p.g}))};
 const groupOf=id=>{const r=S.results.find(r=>r.id===id);return r?r.g:null};
 const counts=()=>GROUPS.map(g=>S.results.filter(r=>r.g===g.id).length);
 const regDone=()=>S.results.filter(r=>!byId[r.id].finale).length>=REG;
-const KEY='holdwin-draw-v1',HASH=RESULT.map(r=>r[0]).join('|');
-const fresh=()=>({hash:HASH,results:[]});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.hash===HASH&&Array.isArray(s.results))return s}catch(e){}return fresh()}
-let S=load();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-save();
-/* 40 人照公布的分組；老闆從人數最少的組裡隨機抽（四組都是 10 人，所以四組機會一樣） */
-function assign(p){let g=p.g;if(!g){const c=counts(),m=Math.min(...c),o=GROUPS.filter((x,i)=>c[i]===m);g=o[Math.floor(Math.random()*o.length)].id}S.results.push({id:p.id,g});save();return g}
-function undo(){const r=S.results.pop();if(!r)return null;save();return byId[r.id]}
+function assign(p){S.results.push({id:p.id,g:p.g});return p.g}
 
 /* ===== 音效 ===== */
 let AC=null,soundOn=false;
@@ -674,6 +643,7 @@ function startVote(){
 const DATA={
   opening:{label:'2027.01 盛大開賽',date:null},
   news:[
+    {date:'2026-12-23',title:'分組抽籤完成！',body:'四組名單已公布，老闆抽到 B 組！請到「分組名單」查看，並和組員討論組名。',open:'draw',more:'看分組名單 →'},
     {date:'2026-12-18',title:'比賽項目投票開跑',body:'4–6 月要比什麼由大家決定！每人最多投 10 項，也可以新增想比的項目。',open:'vote',more:'去投票 →'},
     {date:'2026-12-18',title:'2027.01 盛大開賽',body:'日期即將公布。',open:'teaser',pin:true}
   ],
@@ -919,7 +889,7 @@ let selId=null,busy=false,lastId=null,typing=null,skipAnim=false;const hiddenIds
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const BOSS=PEOPLE.find(p=>p.finale);
 const bossDone=()=>!!groupOf(BOSS.id);
-const idleLine=()=>S.results.length>=TOTAL?'全部分完了！看看右邊的分組看板吧。':regDone()?`${REG} 人分好了！最後，請老闆上台點分類帽！`:`準備好了嗎？點我一下，我一次把 ${REG} 人分成四組！`;
+const idleLine=()=>S.results.length>=TOTAL?'這是 12/23 的分組結果！想再看一次抽籤，按下面的「重播抽籤」。':regDone()?`${REG} 人分好了！最後，點分類帽看老闆加入哪一組！`:`準備好了嗎？點我一下，我一次把 ${REG} 人分成四組！`;
 function say(text,prog,fast){
   clearInterval(typing);const b=$('#bubble');
   const bar=prog==null?'':`<div class="bar">回測中<span><i style="width:${Math.round(prog*100)}%"></i></span>${Math.round(prog*100)}%</div>`;
@@ -942,7 +912,7 @@ function renderAll(){
   $('#groups').innerHTML=groupsHTML(true);
   $('#prog').innerHTML=`已分組 <b>${S.results.length-hiddenIds.size}</b> / ${TOTAL}`;
   const rd=regDone(),all=S.results.length>=TOTAL;
-  $('#seeAll').hidden=!all||busy;
+  $('#replay').hidden=!all||busy;
   const bossTurn=rd&&!bossDone()&&!busy,first=!rd&&!busy;
   if(bossTurn)selId=BOSS.id;
   if((bossTurn||first)&&HAT.mode!=='ready')setHat('ready');
@@ -977,42 +947,16 @@ async function runDraw(){
   setHat('reveal');sfx.fan();if(musicOn)MUSIC.play('win');burst(g);renderAll();
   const card=$('#rvCard');card.style.setProperty('--g',gColor(g));
   $('#rvN').textContent=p.label;$('#rvG').textContent=g+' 組';
-  $('#next').textContent='看分組結果 →';
+  $('#next').textContent='好！';
   $('#reveal').hidden=false;$('#next').focus();say(`${p.label} 加入 ${g} 組！`);
 }
 $('#hatBtn').addEventListener('click',runDraw);
 $('#skip').addEventListener('click',()=>{skipAnim=true});
-$('#seeAll').addEventListener('click',()=>showDone());
+$('#replay').addEventListener('click',()=>{if(busy)return;S.results=[];hiddenIds.clear();lastId=null;selId=null;renderAll();runBulk()});
 $('#next').addEventListener('click',()=>{
-  $('#reveal').hidden=true;selId=null;busy=false;lastId=null;setHat('idle');renderAll();say(idleLine());
-  if(S.results.length>=TOTAL)showDone();
+  $('#reveal').hidden=true;selId=null;busy=false;lastId=null;setHat('idle');renderAll();say(idleLine());$('#replay').focus();
 });
-function showDone(){$('#doneGroups').innerHTML=groupsHTML(false);$('#dmsg').textContent='';$('#done').hidden=false;$('#copy2').focus()}
-$('#closeDone').addEventListener('click',()=>{$('#done').hidden=true});
-
-/* ===== 主辦人工具 ===== */
-const resultText=()=>'組別\t名字\t部門\n'+GROUPS.flatMap(g=>S.results.filter(r=>r.g===g.id).map(r=>{const p=byId[r.id];return `${g.id}\t${p.name}\t${deptOf(p.dept).name}`})).join('\n');
-function copyOut(msgEl){
-  const t=resultText(),fail=()=>{const o=$('#out');o.value=t;o.hidden=false;o.focus();o.select();msgEl.textContent='請按 Ctrl+C（Mac 按 ⌘+C）複製。'};
-  try{navigator.clipboard.writeText(t).then(()=>{msgEl.textContent='已複製，可以直接貼到試算表。'},()=>{if(msgEl.id==='amsg')fail();else{msgEl.textContent='請到主辦人工具複製。'}})}catch(e){fail()}
-}
-$('#copy').addEventListener('click',()=>copyOut($('#amsg')));
-$('#copy2').addEventListener('click',()=>copyOut($('#dmsg')));
-$('#adminBtn').addEventListener('click',()=>{$('#amsg').textContent='';$('#out').hidden=true;$('#admin').hidden=false;$('#copy').focus()});
-$('#aclose').addEventListener('click',()=>{$('#admin').hidden=true});
-$('#undo').addEventListener('click',()=>{if(busy)return;if(!bossDone()){$('#amsg').textContent='老闆還沒抽，沒有可以撤銷的；要重新分 40 人請用「重設全部」。';return}const p=undo();$('#amsg').textContent=`已撤銷 ${p.label}，可以重新抽。`;lastId=null;selId=null;setHat('idle');renderAll();say(idleLine())});
-let armed=0;
-$('#reset').addEventListener('click',e=>{
-  if(busy)return;
-  if(Date.now()-armed>4000){armed=Date.now();e.target.textContent='再按一次確認清空';$('#amsg').textContent='會清掉全部抽籤結果，4 秒內再按一次才會執行。';setTimeout(()=>{e.target.textContent='重設全部'},4000);return}
-  armed=0;S=fresh();save();lastId=null;selId=null;setHat('idle');e.target.textContent='重設全部';$('#amsg').textContent='已清空，可以重新開始。';renderAll();say(idleLine());
-});
-
 /* ===== 其他按鈕與鍵盤 ===== */
-$('#attract').addEventListener('click',()=>{
-  document.body.classList.remove('attract');const v=$('#v-title');v.classList.remove('intro');void v.offsetWidth;v.classList.add('intro');
-  sfx.fan();setTimeout(()=>burst(null,$('#v-title .t')),reduced?0:900);
-});
 $('#start').addEventListener('click',()=>{sfx.sel();go('menu')});
 $('#home').addEventListener('click',()=>go('title'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx.blip();go(b.dataset.go)}});
@@ -1032,7 +976,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;
   if(v==='title'&&(e.key==='Enter'||e.key===' ')&&e.target.tagName!=='BUTTON'){e.preventDefault();sfx.sel();go('menu')}
   if(v==='menu'&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const it=[...document.querySelectorAll('#v-menu .mi')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length].focus();sfx.blip()}
-  if(v==='draw'&&e.key==='Enter'&&e.target===document.body&&$('#reveal').hidden&&$('#admin').hidden&&$('#done').hidden){if(!regDone()||!bossDone())runDraw()}
+  if(v==='draw'&&e.key==='Enter'&&e.target===document.body&&$('#reveal').hidden&&!busy&&S.results.length<TOTAL)runDraw();
 });
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
@@ -1047,7 +991,6 @@ function loop(ts){
 (document.fonts&&document.fonts.load?document.fonts.load('12px Cubic'):Promise.resolve()).catch(()=>{}).then(()=>{
   buildSprites();resize();addEventListener('resize',resize);
   go(location.hash.slice(1));requestAnimationFrame(loop);
-  if(document.body.dataset.view==='title'){document.body.classList.add('attract');$('#attract').focus()}
 });
 }
 </script>
