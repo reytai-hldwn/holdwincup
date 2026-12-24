@@ -45,6 +45,7 @@ body[data-view=title] .hud .home{visibility:hidden}
     <button class="chipbtn" id="mus" aria-pressed="false">♪ 音樂 關</button>
     <button class="chipbtn" id="snd" aria-pressed="false">音效 關</button>
     <button class="chipbtn" id="fs">全螢幕</button>
+    <button class="chipbtn" id="admGo" type="button" data-go="admin">主辦人</button>
   </div>
 </header>
 
@@ -346,6 +347,56 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
   <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>最新消息</h2></div>
   <div class="panel sheet"><div class="news" id="newsList"></div></div>
 </section>
+<section id="v-schedule" class="view page" aria-label="賽程與賽果">
+  <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>賽程與賽果</h2></div>
+  <div class="panel sheet" id="schedBody"></div>
+</section>
+<section id="v-board" class="view page" aria-label="總積分榜">
+  <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>總積分榜</h2></div>
+  <div class="panel sheet" id="boardBody"></div>
+</section>
+<section id="v-admin" class="view page" aria-label="管理頁">
+  <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>管理頁</h2></div>
+  <div class="panel sheet adm" id="adminBody"></div>
+</section>
+<style>
+.ev{background:rgba(18,13,38,.35);border:4px solid var(--ink);padding:10px 12px}
+.ev .it small{font-size:15px;color:var(--muted);margin-left:8px}
+.ev.pick{border-style:dashed}
+.cal{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#v-schedule .chips{display:flex;flex-wrap:wrap;gap:6px}#v-schedule .chips span{background:var(--ink);padding:2px 8px;font-size:16px}#v-schedule .chips i{font-style:normal;color:var(--muted)}
+.jks{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.jk{background:var(--g);color:#fff;padding:0 8px;font-size:16px;text-shadow:2px 2px 0 var(--ink)}
+.lr .pt{grid-column:2/-1;font-size:16px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:-6px}
+.lr .pt em{font-style:normal;color:#fff}.lr .pt strong{font-weight:400;background:var(--gold);color:#3a2400;padding:0 6px}
+.pbar{width:120px;height:12px;background:var(--ink);padding:2px}.pbar i{display:block;height:100%;background:#2f9e48}
+.bd sup{color:var(--goldL);font-size:13px;margin-left:2px}
+.nav{width:100%;max-width:760px;height:auto;display:block;background:rgba(18,13,38,.35);border:4px solid var(--ink)}
+.navnote{font-size:16px;color:var(--muted);margin:6px 0 0}
+#v-board .lr .nm{display:block;background:none;border:0;box-shadow:none;padding:0;color:#fff;cursor:default}
+#v-board .lr .bar{display:block;margin:0;font-size:inherit}
+#v-schedule .chips{padding:0;min-height:0}
+.page .bd th,.page .bd td{white-space:nowrap}
+@media(max-width:600px){.page .bd th,.page .bd td{font-size:16px;padding:4px 6px}.lr{grid-template-columns:36px 64px minmax(0,1fr) 56px;font-size:20px}.lr .no{font-size:28px}}
+.warn{color:#ffb4a8;font-size:16px;margin:0 0 10px}
+.page .btn.sm{font-size:15px;padding:2px 10px}
+body[data-view=admin] #admGo{background:var(--gold);color:var(--ink);text-shadow:none}
+.hud .tools .chipbtn{flex-shrink:0;white-space:nowrap}
+.page .bd.sct{margin-top:8px;width:100%;min-width:0}.page .sct th,.page .sct td{text-align:center;padding:4px}.page .sct td:first-child,.page .sct th:first-child{text-align:left}
+@media(max-width:600px){.page .sct th,.page .sct td{font-size:14px;padding:3px 2px}}
+.adm .sct input[type=number]{font:inherit;font-size:16px;width:62px;background:var(--ink);color:#fff;border:3px solid var(--line);padding:2px 4px}
+@media(max-width:430px){.hud #fs{display:none}.hud .tools{gap:8px}}
+.acc{display:grid;gap:10px;max-width:440px}
+.adm .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:6px 0}
+.adm label,.adm .lab{font-size:16px;color:var(--line)}
+.adm input[type=text],.adm input[type=date],.adm input[type=time],.adm select{font:inherit;font-size:16px;background:var(--ink);color:#fff;border:3px solid var(--line);padding:2px 6px}
+.adm .aev{background:rgba(18,13,38,.35);border:4px solid var(--ink);padding:10px 12px;margin-bottom:12px}
+.adm details summary{cursor:pointer;color:var(--goldL);font-size:16px;margin-top:6px}
+.adm .ck{display:inline-flex;align-items:center;gap:4px;margin-right:8px;font-size:16px}
+.adm .pl{margin:6px 0;line-height:1.9}.gtag{background:var(--g);color:#fff;padding:0 6px;margin-right:8px;font-size:16px}
+.adm .ptab td,.adm .ptab th{text-align:left;font-size:16px}
+.adm tr.no td:first-child{color:#ffb4a8}.adm tr.ex td{opacity:.5}
+.adm .sec{margin-top:22px}.adm .pt2{margin-bottom:14px}
+</style>
 <section id="v-vote" class="view page" aria-label="比賽項目投票">
   <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>比賽項目投票</h2><span class="sample" id="vmode">示意模式：其他人的票是模擬的</span></div>
   <div class="panel sheet">
@@ -962,9 +1013,290 @@ function firstGesture(){removeEventListener('pointerdown',firstGesture,true);rem
 addEventListener('pointerdown',firstGesture,true);addEventListener('keydown',firstGesture,true);
 window.__music=()=>({on:MUSIC.on,playing:MUSIC.playing});   /* 給測試看目前播哪首 */
 
+/* ===== 賽季：賽程與賽果、總積分榜、管理頁 =====
+   資料存在 Firebase：t（大家可讀，只有管理員能改）、tp（上場名單等有名字的資料，只有管理員能讀寫）
+   管理員用公司 Google 帳號登入；誰是管理員寫在 Firebase 規則裡，不放在網頁程式裡 */
+const SEASON=(()=>{
+  const COMPANY_DOMAIN='';   /* 公司信箱 @ 後面的網域，例如 example.com；填了之後 Google 登入只會列出公司帳號 */
+  const PTS=[10,7,5,3],JOKER=1.5,FULLX=1.25,LKEY='holdwin-season-local';
+  const TEAMS=GROUPS.map(g=>({id:g.id,name:g.id+' 組',color:g.c,members:PEOPLE.filter(p=>p.g===g.id).map(p=>[p.name,p.finale?'老闆':p.tag])}));
+  const GIDS=TEAMS.map(g=>g.id),G=id=>TEAMS.find(g=>g.id===id);
+  const SEED_T={publish:{schedule:false,board:false},
+    months:{1:{title:'辦公室椅競速大賽＋麻將'},2:{title:'羽球＋匹克球',mini:true},3:{title:'德州撲克'},4:{pick:true},5:{pick:true},6:{pick:true,double:true}},
+    events:{e1:{m:1,name:'辦公室椅競速大賽',kind:'個人賽',date:'',time:'16:00',end:'',place:'',info:''},
+            e2:{m:1,name:'麻將',kind:'積分賽',rounds:3,date:'',time:'16:00',end:'',place:'',info:'共 3 場，每場四組各派 1 人同桌，3 場積分加總比名次'},
+            e3:{m:2,name:'羽球',kind:'淘汰賽',date:'',time:'16:00',end:'',place:'',info:'準決賽 → 冠軍戰＋季軍戰',bracket:{sf:[['A','B'],['C','D']]}},
+            e4:{m:2,name:'匹克球',kind:'淘汰賽',date:'',time:'16:00',end:'',place:'',info:'準決賽 → 冠軍戰＋季軍戰',bracket:{sf:[['A','B'],['C','D']]}},
+            e5:{m:3,name:'德州撲克',kind:'個人賽',date:'',time:'16:00',end:'',place:'',info:''}},
+    jokers:{},picks:{},part:{}};
+  const SEED_TP={excluded:{'Johnson C_':true},mini:{},players:{}};
+  let T=null,TP=null,admin=null,adb=null,dbm=null,status='';
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const keyOf=n=>n.replace(/[.#$\[\]\/]/g,'_');   /* Firebase 的欄位名稱不能有 . */
+  const set2arr=o=>Object.keys(o||{});
+
+  /* ---------- 資料讀寫 ---------- */
+  function norm(t){t=t||{};return {publish:t.publish||{},months:Object.assign(clone(SEED_T.months),t.months||{}),events:t.events||{},jokers:t.jokers||{},picks:t.picks||{},part:t.part||{}}}
+  function localGet(){try{return JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){return {}}}
+  function localPut(o){try{localStorage.setItem(LKEY,JSON.stringify(o))}catch(e){}}
+  let started=false;
+  function start(){
+    if(started)return;started=true;
+    if(LIVE){fbLoad().then(api=>{dbm=api;api.onValue(api.ref(api.db,'t'),s=>{T=norm(s.val());refresh()},()=>{status='讀取賽程失敗，請重新整理';refresh()})})}
+    else{const l=localGet();T=norm(l.t||clone(SEED_T));TP=l.tp||clone(SEED_TP);refresh()}
+  }
+  /* 管理員寫入：updates 是 { '路徑': 值 }，路徑從 t/ 或 tp/ 開始 */
+  async function write(updates){
+    if(LIVE){if(!adb)throw new Error('尚未登入');await dbm.update(dbm.ref(adb),updates);return}
+    const l=localGet();l.t=l.t||clone(SEED_T);l.tp=l.tp||clone(SEED_TP);
+    for(const [p,v] of Object.entries(updates)){const ks=p.split('/');let o=l;for(let i=0;i<ks.length-1;i++){o[ks[i]]=o[ks[i]]||{};o=o[ks[i]]}if(v===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=v}
+    localPut(l);T=norm(l.t);TP=l.tp;refresh();
+  }
+  function refresh(){menuTags();const v=document.body.dataset.view;if(v==='schedule')renderSchedule();else if(v==='board')renderBoard();else if(v==='admin')renderAdmin()}
+
+  /* ---------- 計分 ---------- */
+  const evList=()=>Object.entries(T.events).map(([id,e])=>Object.assign({id},e)).sort((a,b)=>a.m-b.m||(a.date||'9').localeCompare(b.date||'9')||a.id.localeCompare(b.id));
+  const monthEvents=m=>evList().filter(e=>e.m===m);
+  const SW=b=>{const w=(b&&b.sfWin)||{};return [w[0]||null,w[1]||null]},SF=b=>{const f=(b&&b.sf)||{};return [[f[0][0],f[0][1]],[f[1][0],f[1][1]]]};
+  function bracketRank(b){const sw=SW(b);if(!b||!sw[0]||!sw[1]||!b.finalWin||!b.thirdWin)return null;const sf=SF(b);
+    const lo=i=>sf[i].find(x=>x!==sw[i]),r={};r[b.finalWin]=1;r[sw.find(x=>x!==b.finalWin)]=2;r[b.thirdWin]=3;r[[lo(0),lo(1)].find(x=>x!==b.thirdWin)]=4;return r}
+  const RK=n=>Array.from({length:n},(_,i)=>'r'+(i+1));
+  const scOf=(e,g)=>((e.sc||{})[g])||{};
+  const scNum=v=>typeof v==='number'&&isFinite(v);
+  const scTotal=(e,g)=>RK(e.rounds).reduce((a,k)=>a+(scNum(scOf(e,g)[k])?scOf(e,g)[k]:0),0);
+  function roundsRank(e){if(!GIDS.every(g=>RK(e.rounds).every(k=>scNum(scOf(e,g)[k]))))return null;
+    const o={};ranked(TEAMS,x=>scTotal(e,x.id)).forEach(({x,r})=>{o[x.id]=r});return o}
+  const evRank=e=>e.bracket?bracketRank(e.bracket):e.rounds?roundsRank(e):e.rank;
+  const done=e=>{const r=evRank(e);return !!r&&GIDS.every(g=>r[g])};
+  const evPts=(e,g)=>PTS[evRank(e)[g]-1]*((T.months[e.m]||{}).double?2:1)/monthEvents(e.m).length;
+  function calc(){
+    const out={};
+    TEAMS.forEach(g=>{const by={};let sub=0;
+      [1,2,3,4,5,6].forEach(m=>{const evs=monthEvents(m).filter(done);if(!evs.length){by[m]=null;return}
+        let p=evs.reduce((s,e)=>s+evPts(e,g.id),0);if(+T.jokers[g.id]===m)p*=JOKER;by[m]={p};sub+=p});
+      const pt=T.part[g.id]||{got:0,need:0},full=pt.need>0&&pt.got>=pt.need;
+      out[g.id]={by,sub,got:pt.got,need:pt.need,full,fin:sub*(full?FULLX:1)}});
+    return out;
+  }
+  const ranked=(list,key)=>{const s=[...list].sort((a,b)=>key(b)-key(a));return s.map(x=>({x,r:1+s.filter(y=>key(y)>key(x)+1e-9).length}))};
+  const f1=x=>(Math.round(x*100)/100).toString();
+  function lastPlace(){const c=calc(),min=Math.min(...GIDS.map(g=>c[g].sub));return GIDS.filter(g=>Math.abs(c[g].sub-min)<1e-9)}
+  function pickPool(){const used=new Set(evList().map(e=>e.name));Object.values(T.picks).forEach(p=>p&&used.add(p.item));
+    return VS.options.map(o=>({name:o.name,votes:o.votes})).filter(o=>!used.has(o.name)).sort((a,b)=>(b.votes||0)-(a.votes||0)).slice(0,6)}
+  /* 上場統計：只有管理員有名字；公開的只有人數（t/part） */
+  function partFromTP(){
+    const played=new Set();Object.values(TP.players||{}).forEach(o=>Object.keys(o||{}).forEach(k=>played.add(k)));Object.keys(TP.mini||{}).forEach(k=>played.add(k));
+    const out={};TEAMS.forEach(g=>{const elig=g.members.map(x=>x[0]).filter(n=>!(TP.excluded||{})[keyOf(n)]);out[g.id]={got:elig.filter(n=>played.has(keyOf(n))).length,need:elig.length}});
+    return {out,played};
+  }
+
+  /* ---------- 加到行事曆 ---------- */
+  const pad=n=>String(n).padStart(2,'0');
+  function calTimes(e){if(!e.date||!e.time)return null;const [y,mo,d]=e.date.split('-').map(Number),[h,mi]=e.time.split(':').map(Number);
+    const s=new Date(Date.UTC(y,mo-1,d,h-8,mi));let en=new Date(s.getTime()+2*36e5);if(e.end){const [eh,em]=e.end.split(':').map(Number);en=new Date(Date.UTC(y,mo-1,d,eh-8,em))}
+    const z=t=>t.getUTCFullYear()+pad(t.getUTCMonth()+1)+pad(t.getUTCDate())+'T'+pad(t.getUTCHours())+pad(t.getUTCMinutes())+'00Z';return [z(s),z(en)]}
+  function gcalURL(e){const t=calTimes(e);if(!t)return null;return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'宏穩盃｜'+e.name,dates:t[0]+'/'+t[1],details:(e.info||'')+'\nhttps://reytai-hldwn.github.io/holdwincup/#schedule',location:e.place||''})}
+  function icsFile(e){const t=calTimes(e);if(!t)return;const q=s=>String(s||'').replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+    const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HOLDWIN CUP//TW','BEGIN:VEVENT','UID:'+e.id+'@holdwincup','DTSTAMP:'+t[0],'DTSTART:'+t[0],'DTEND:'+t[1],'SUMMARY:'+q('宏穩盃｜'+e.name),'LOCATION:'+q(e.place),'DESCRIPTION:'+q(e.info),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='宏穩盃_'+e.name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+  const wk=d=>d?'（'+'日一二三四五六'[new Date(d+'T00:00:00').getDay()]+'）':'';
+  const when=e=>e.date?`${e.date.slice(5).replace('-','/')}${wk(e.date)}${e.time?' '+e.time+(e.end?'–'+e.end:''):''}`:'日期即將公布';
+
+  /* ---------- 淘汰賽對戰表 ---------- */
+  function bracketSVG(b,name){
+    const gn=id=>id?esc(G(id).name):'待定',gc=id=>id?G(id).color:'#4a4775';
+    const L='#f4f1ff',box=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#120d26" stroke-width="4"/>`;
+    const txt=(x,y,t,c='#fff',sz=20)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${sz}" text-anchor="middle">${t}</text>`;
+    const sfW=SW(b),sf=SF(b),loser=i=>sfW[i]?sf[i].find(x=>x!==sfW[i]):null,fA=sfW[0],fB=sfW[1],tA=loser(0),tB=loser(1);
+    const slot=(cx,id)=>box(cx-58,306,116,44,gc(id))+txt(cx,335,gn(id),'#fff',22);
+    const sfBox=(cx,i)=>box(cx-80,214,160,54,'#2b2961')+txt(cx,238,`準決賽 ${i+1}`)+txt(cx,260,sfW[i]?gn(sfW[i])+' 晉級':'VS','#fff2a8',18);
+    return `<svg class="brk" viewBox="0 0 640 362" role="img" aria-label="${esc(name||'')}淘汰賽對戰表" font-family="Cubic,sans-serif" shape-rendering="crispEdges">
+    <g fill="none" stroke="${L}" stroke-width="4"><path d="M100 306V290H220V306M160 290V268M420 306V290H540V306M480 290V268"/><path d="M110 214V90H530V214M320 90V66"/><path d="M210 214V182H430V214M320 182V160" stroke-dasharray="8 6"/></g>
+    ${txt(96,150,'勝','#fff2a8',16)}${txt(544,150,'勝','#fff2a8',16)}${txt(224,202,'敗','#c9c5f0',16)}${txt(416,202,'敗','#c9c5f0',16)}
+    ${box(220,10,200,56,'#e0a21a')}${txt(320,34,'冠軍戰','#3a2400')}${txt(320,56,b.finalWin?'冠軍 '+gn(b.finalWin):`${gn(fA)} vs ${gn(fB)}`,'#3a2400',18)}
+    ${box(240,114,160,46,'#2b2961')}${txt(320,135,'季軍戰')}${txt(320,154,b.thirdWin?'季軍 '+gn(b.thirdWin):`${gn(tA)} vs ${gn(tB)}`,'#c9c5f0',16)}
+    ${sfBox(160,0)}${sfBox(480,1)}${slot(100,sf[0][0])}${slot(220,sf[0][1])}${slot(420,sf[1][0])}${slot(540,sf[1][1])}</svg>`;
+  }
+
+  /* ---------- 賽程與賽果 ---------- */
+  function scoreTable(e){
+    const ks=RK(e.rounds),any=GIDS.some(g=>ks.some(k=>scNum(scOf(e,g)[k])));if(!any)return '';
+    const cell=v=>scNum(v)?f1(v):'–';
+    return `<div class="scroll"><table class="bd sct"><thead><tr><th>組別</th>${ks.map((k,i)=>`<th>第${i+1}場</th>`).join('')}<th>合計</th></tr></thead><tbody>${TEAMS.map(g=>`<tr><td>${esc(g.name)}</td>${ks.map(k=>`<td>${cell(scOf(e,g.id)[k])}</td>`).join('')}<td><b>${f1(scTotal(e,g.id))}</b></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function evHTML(e){
+    const r=evRank(e),fin=done(e),g=gcalURL(e);
+    const rk=fin?`<div class="rk">${ranked(TEAMS,x=>-r[x.id]).map(({x})=>`<span style="--g:${x.color}">第 ${r[x.id]} 名 ${esc(x.name)} +${f1(evPts(e,x.id))}</span>`).join('')}</div>`:'';
+    const cal=!fin&&g?`<div class="cal"><a class="btn" href="${esc(g)}" target="_blank" rel="noopener">加到 Google 日曆</a><button class="btn dark" type="button" data-ics="${esc(e.id)}">下載 .ics</button></div>`:'';
+    return `<div class="ev"><div class="it">${esc(e.name)}<small>${esc(e.kind||'')}</small>${fin?'<span class="st done">已結束</span>':''}</div>
+      <p class="meta">${esc(when(e))}${e.place?' · '+esc(e.place):''}</p>${e.info?`<p class="meta">${esc(e.info)}</p>`:''}${e.bracket?bracketSVG(e.bracket,e.name):''}${e.rounds?scoreTable(e):''}${rk}${fin&&e.n?`<p class="meta">上場 ${e.n} 人</p>`:''}${cal}</div>`;
+  }
+  function monthHTML(m){
+    const mo=T.months[m]||{},evs=monthEvents(m);
+    const jk=GIDS.filter(g=>+T.jokers[g]===m).map(g=>`<span class="jk" style="--g:${G(g).color}">${esc(G(g).name)} 用了加碼卡 ×1.5</span>`).join('');
+    const fin=evs.length&&evs.every(done),any=evs.some(done);
+    const st=mo.mini&&!evs.length?'<span class="st">不計分</span>':fin?'<span class="st done">已結束</span>':any?'<span class="st next">進行中</span>':'';
+    let title=mo.title||'',body=evs.map(evHTML).join('');
+    if(mo.pick){const p=T.picks[m];
+      if(p){title=title||p.item;if(!evs.length)body=`<div class="ev"><div class="it">${esc(p.item)}</div><p class="meta">${esc(G(p.by).name)} 挑選的項目，日期即將公布</p></div>`}
+      else{const lp=lastPlace();title='項目待定';body=`<div class="ev pick"><div class="it">由積分最後一名的組挑選</div><p class="meta">${lp.length===1?esc(G(lp[0]).name)+' 目前有優先挑選權':'目前 '+lp.map(g=>esc(G(g).name)).join('、')+' 同分最後，到時抽籤決定誰挑'}。候選是投票前 6 名：</p><div class="chips">${pickPool().map(o=>`<span>${esc(o.name)} <i>${o.votes??'…'} 票</i></span>`).join('')}</div></div>`}}
+    if(mo.mini)body+=`<div class="ev"><div class="it">網站小遊戲週</div><p class="meta">2 月同時開放網站小遊戲；有玩也算「有上場」，不計入積分。</p></div>`;
+    return `<div class="month"><div class="m">${m}<small>月</small>${mo.double?'<small>分數加倍</small>':''}</div><div><h4>${esc(title)}${st}</h4>${jk?`<div class="jks">${jk}</div>`:''}<div class="res">${body||'<p class="meta">日期即將公布</p>'}</div></div></div>`;
+  }
+  function renderSchedule(){
+    start();const box=$('#schedBody');
+    if(!T){box.innerHTML='<p class="muted">讀取中…</p>';return}
+    if(!T.publish.schedule&&!admin){box.innerHTML='<p class="muted">賽程即將公布，敬請期待！</p>';return}
+    box.innerHTML=(T.publish.schedule?'':'<p class="warn">還沒公開，只有管理員看得到。</p>')+[1,2,3,4,5,6].map(monthHTML).join('');
+  }
+
+  /* ---------- 總積分榜 ---------- */
+  function navSVG(c){
+    const cols=[0,1,2,3,4,5,6],lab=m=>m?m+' 月':'開賽',last=Math.max(0,...[1,2,3,4,5,6].filter(m=>GIDS.some(g=>c[g].by[m])));
+    const pts=g=>{let a=0;return cols.filter(m=>m<=last).map(m=>{if(m)a+=(c[g].by[m]?c[g].by[m].p:0);return [m,a]})};
+    const W=640,H=270,L=44,R=110,Tp=16,B=36,top=Math.max(10,...GIDS.map(g=>c[g].sub));
+    const x=m=>L+cols.indexOf(m)*(W-L-R)/(cols.length-1),y=v=>Tp+(1-v/top)*(H-Tp-B),step=Math.max(5,Math.ceil(top/4/5)*5);
+    let grid='';for(let v=0;v<=top+1e-9;v+=step)grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#3b3878" stroke-width="2"/><text x="${L-8}" y="${y(v)+6}" fill="#c9c5f0" font-size="16" text-anchor="end">${v}</text>`;
+    const xs=cols.map(m=>`<text x="${x(m)}" y="${H-10}" fill="${m&&m<=last?'#fff6c4':'#7d79b8'}" font-size="16" text-anchor="middle">${lab(m)}</text>`).join('');
+    const ends=[],lines=TEAMS.map((g,gi)=>{const p=pts(g.id),dy=(gi-1.5)*5,Y=v=>y(v)+dy,d=p.map(([m,v],i)=>(i?'L':'M')+x(m)+' '+Y(v)).join('');const e=p[p.length-1];ends.push({g,yy:Y(e[1]),v:e[1]});
+      return `<path d="${d}" fill="none" stroke="#120d26" stroke-width="9" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${g.color}" stroke-width="4" stroke-linejoin="round" shape-rendering="geometricPrecision"/>${p.map(([m,v])=>`<rect x="${x(m)-5}" y="${Y(v)-5}" width="10" height="10" fill="${g.color}" stroke="#120d26" stroke-width="3"/>`).join('')}`}).join('');
+    ends.sort((a,b)=>a.yy-b.yy);for(let i=1;i<ends.length;i++)if(ends[i].yy-ends[i-1].yy<20)ends[i].yy=ends[i-1].yy+20;
+    const tags=ends.map(e=>`<text x="${x(last)+16}" y="${e.yy+6}" fill="${e.g.color}" font-size="18" stroke="#120d26" stroke-width="4" paint-order="stroke">${esc(e.g.name)} ${f1(e.v)}</text>`).join('');
+    return `<svg class="nav" viewBox="0 0 ${W} ${H}" role="img" aria-label="各組累積積分走勢圖" font-family="Cubic,sans-serif" shape-rendering="crispEdges">${grid}${xs}${lines}${tags}</svg><p class="navnote">累積積分（含加碼卡，還沒乘全員上場的 ×1.25）。每結算一個月，曲線就往右走一格。</p>`;
+  }
+  function renderBoard(){
+    start();const box=$('#boardBody');
+    if(!T){box.innerHTML='<p class="muted">讀取中…</p>';return}
+    if(!T.publish.board&&!admin){box.innerHTML='<p class="muted">積分榜即將公布，敬請期待！</p>';return}
+    const c=calc(),max=Math.max(1,...GIDS.map(g=>c[g].fin)),cols=[1,2,3,4,5,6];
+    const lb=ranked(TEAMS,g=>c[g.id].fin).map(({x,r})=>{const v=c[x.id];return `<div class="lr" style="--g:${x.color}"><span class="no">${r}</span><span class="nm">${esc(x.name)}</span><span class="bar"><i style="width:${v.fin/max*100}%"></i></span><b>${f1(v.fin)}</b>
+      <span class="pt">全員上場 <em>${v.got}/${v.need}</em><span class="pbar"><i style="width:${v.need?v.got/v.need*100:0}%"></i></span>${v.full?'<strong>×1.25 達成</strong>':''}</span></div>`}).join('');
+    const tb=`<thead><tr><th>組別</th>${cols.map(m=>`<th>${m} 月${(T.months[m]||{}).double?'×2':''}</th>`).join('')}<th>小計</th><th>全員上場</th><th>季末預估</th></tr></thead><tbody>${TEAMS.map(g=>{const v=c[g.id];return `<tr><td>${esc(g.name)}</td>${cols.map(m=>`<td>${v.by[m]?f1(v.by[m].p):'–'}${+T.jokers[g.id]===m?'<sup>×1.5</sup>':''}</td>`).join('')}<td>${f1(v.sub)}</td><td>${v.got}/${v.need}${v.full?' ✓':''}</td><td>${f1(v.fin)}</td></tr>`}).join('')}</tbody>`;
+    const jk=TEAMS.map(g=>`<span class="jk" style="--g:${g.color}">${esc(g.name)}：${T.jokers[g.id]?T.jokers[g.id]+' 月已使用':'還沒用'}</span>`).join('');
+    box.innerHTML=(T.publish.board?'':'<p class="warn">還沒公開，只有管理員看得到。</p>')+`<p class="sec">排名（季末預估）</p><div class="lb">${lb}</div>
+      <p class="sec" style="margin-top:20px">淨值曲線</p>${navSVG(c)}
+      <p class="sec" style="margin-top:20px">各月明細</p><div class="scroll"><table class="bd">${tb}</table></div>
+      <p class="sec" style="margin-top:20px">加碼卡</p><div class="jks">${jk}</div>
+      <details class="rules"><summary>計分規則</summary><ul>
+        <li>每個月總分固定：第 1 到第 4 名得 10、7、5、3 分；一個月有好幾個項目，就把分數平分給每個項目。</li>
+        <li>6 月決賽月分數加倍：20、14、10、6。</li>
+        <li>同分並列，拿相同分數；例如兩組並列第 2，都拿第 2 名的分數，下一組是第 4 名。</li>
+        <li>加碼卡：每組整季一張，最晚在當月第一場比賽前一天宣告，當月積分 ×1.5（6 月不能用）。</li>
+        <li>落後組先挑：4–6 月的項目，由當時積分最後一名的組，從挑選當下的投票前 6 名裡挑（該月第一場比賽 3 週前挑好；投票不截止）。</li>
+        <li>全員上場：季末時組內每個人都至少上場過一次（2 月小遊戲有玩也算），整季積分 ×1.25。長假、離職、老闆不列入人數。</li>
+        <li>個人獎另外頒發，不計入組別積分。</li></ul></details>`;
+  }
+  function menuTags(){
+    if(!T)return;
+    [['schedule','賽程與賽果'],['board','總積分榜']].forEach(([v,label])=>{
+      const b=[...document.querySelectorAll('#v-menu .mi')].find(x=>x.textContent.trim().startsWith(label));if(!b)return;
+      const open=!!T.publish[v];b.classList.toggle('lock',!open);b.toggleAttribute('data-soon',!open);if(open)b.dataset.go=v;else delete b.dataset.go;
+      const tag=b.querySelector('.tag');if(tag)tag.style.display=open?'none':'';
+    });
+  }
+
+  /* ---------- 管理頁 ---------- */
+  const say=t=>{const m=$('#admMsg');if(m)m.textContent=t};
+  const opt=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
+  const FBASE='https://www.gstatic.com/firebasejs/10.12.2/';
+  async function adminAuth(){const [appM,authM]=await Promise.all([import(FBASE+'firebase-app.js'),import(FBASE+'firebase-auth.js')]);
+    const app=appM.getApps().find(a=>a.name==='admin')||appM.initializeApp(FIREBASE_CONFIG,'admin');return {app,authM,auth:authM.getAuth(app)}}
+  /* 登入成功後：讀得到 tp 才是管理員（由 Firebase 規則決定） */
+  function attach(user,app,authM,auth){
+    adb=dbm.getDatabase(app);
+    dbm.onValue(dbm.ref(adb,'tp'),s=>{TP=s.val()||clone(SEED_TP);admin=user.email;say('');renderAdmin()},
+      ()=>{admin=null;adb=null;say(`${user.email} 沒有管理權限。`);authM.signOut(auth)});
+  }
+  let restoring=false;
+  async function restore(){if(!LIVE||restoring||admin)return;restoring=true;try{await fbLoad();const {app,authM,auth}=await adminAuth();
+    authM.onAuthStateChanged(auth,u=>{if(u&&!admin&&!adb)attach(u,app,authM,auth)})}catch(e){}}
+  async function login(){
+    say('登入中…');
+    if(!LIVE){admin='（預覽）管理員';TP=TP||localGet().tp||clone(SEED_TP);say('');renderAdmin();return}
+    try{
+      await fbLoad();const {app,authM,auth}=await adminAuth(),prov=new authM.GoogleAuthProvider();
+      prov.setCustomParameters({hd:COMPANY_DOMAIN||'*',prompt:'select_account'});
+      const cred=await authM.signInWithPopup(auth,prov);
+      if(COMPANY_DOMAIN&&!String(cred.user.email).endsWith('@'+COMPANY_DOMAIN)){say('請用公司信箱登入。');await authM.signOut(auth);return}
+      attach(cred.user,app,authM,auth);
+    }catch(e){say(e&&e.code==='auth/popup-closed-by-user'?'登入視窗被關掉了，再試一次。':'登入失敗：'+((e&&e.code)||e))}
+  }
+  async function logout(){admin=null;adb=null;TP=null;if(LIVE){try{const {authM,auth}=await adminAuth();await authM.signOut(auth)}catch(e){}}renderAdmin()}
+  function renderAdmin(){
+    start();restore();const box=$('#adminBody');
+    if(!admin){box.innerHTML=`<p class="muted">只有主辦人和兩位 HR 可以登入。請用公司 Google 帳號登入。</p><div class="acc"><button class="btn" type="button" data-adm="login">以 Google 帳號登入</button></div><p class="warn" id="admMsg" aria-live="polite"></p>`;return}
+    if(!T||!TP){box.innerHTML='<p class="muted">讀取中…</p>';return}
+    const c=calc(),evs=evList(),{played}=partFromTP();
+    const brEdit=e=>{const b=e.bracket,sw=SW(b),sf=SF(b),sel=(k,list,cur)=>`<select data-br="${k}">${opt('','—',!cur)}${list.filter(Boolean).map(g=>opt(g,G(g).name,cur===g)).join('')}</select>`;
+      return `<label>準決賽 1 勝 ${sel('sf0',sf[0],sw[0])}</label><label>準決賽 2 勝 ${sel('sf1',sf[1],sw[1])}</label><label>冠軍 ${sel('final',[sw[0],sw[1]],b.finalWin)}</label><label>季軍 ${sel('third',sw[0]&&sw[1]?[sf[0].find(x=>x!==sw[0]),sf[1].find(x=>x!==sw[1])]:[],b.thirdWin)}</label>`};
+    const scEdit=e=>`<div class="scroll"><table class="bd sct"><thead><tr><th>組別</th>${RK(e.rounds).map((k,i)=>`<th>第${i+1}場</th>`).join('')}<th>合計</th></tr></thead><tbody>${TEAMS.map(g=>`<tr><td>${esc(g.name)}</td>${RK(e.rounds).map((k,i)=>`<td><input type="number" step="any" inputmode="decimal" data-sc="${g.id}|${k}" value="${scNum(scOf(e,g.id)[k])?scOf(e,g.id)[k]:''}" aria-label="${esc(g.name)} 第 ${i+1} 場積分"></td>`).join('')}<td>${f1(scTotal(e,g.id))}</td></tr>`).join('')}</tbody></table></div><p class="meta">3 場都填完會自動排名次；可以填負數，同分同名次。</p>`;
+    const evEdit=e=>{const pl=(TP.players||{})[e.id]||{};return `<div class="aev" data-ev="${esc(e.id)}">
+      <div class="row"><b>${e.m} 月｜${esc(e.name)}</b><span class="meta">${esc(when(e))}${e.place?' · '+esc(e.place):''}</span><button class="btn dark sm" type="button" data-adm="del">刪除</button></div>
+      <div class="row"><label>日期 <input type="date" data-f="date" value="${esc(e.date||'')}"></label><label>開始 <input type="time" data-f="time" value="${esc(e.time||'')}"></label><label>結束 <input type="time" data-f="end" value="${esc(e.end||'')}"></label><label>地點 <input type="text" data-f="place" value="${esc(e.place||'')}" maxlength="20"></label><label>說明 <input type="text" data-f="info" value="${esc(e.info||'')}" maxlength="40"></label></div>
+      <div class="row"><span class="lab">結果</span>${e.bracket?brEdit(e):e.rounds?scEdit(e):GIDS.map(g=>`<label>${esc(G(g).name)} <select data-rank="${g}">${opt('','—',!(e.rank||{})[g])}${[1,2,3,4].map(n=>opt(n,'第 '+n+' 名',(e.rank||{})[g]===n)).join('')}</select></label>`).join('')}</div>
+      <details data-k="ev-${esc(e.id)}"><summary>上場名單（已勾 ${Object.keys(pl).length} 人）</summary>${TEAMS.map(g=>`<div class="pl"><span style="--g:${g.color}" class="gtag">${esc(g.name)}</span>${g.members.map(([n])=>`<label class="ck"><input type="checkbox" data-player="${esc(n)}"${pl[keyOf(n)]?' checked':''}>${esc(n)}</label>`).join('')}</div>`).join('')}</details></div>`};
+    const picks=[4,5,6].map(m=>{const p=T.picks[m],lp=lastPlace();return `<div class="row"><b>${m} 月</b>${p?`<span>${esc(G(p.by).name)} 選了「${esc(p.item)}」</span><button class="btn dark sm" type="button" data-unpick="${m}">取消</button>`:`<span>${lp.length===1?esc(G(lp[0]).name)+' 先挑':'同分：'+lp.map(g=>esc(G(g).name)).join('、')+'（先抽籤）'}</span><select data-pickby="${m}">${GIDS.map(g=>opt(g,G(g).name,g===lp[0])).join('')}</select><select data-pickitem="${m}">${pickPool().map(o=>opt(o.name,o.name+'（'+(o.votes??'…')+' 票）',false)).join('')}</select><button class="btn sm" type="button" data-pick="${m}">確定</button>`}</div>`}).join('');
+    const part=TEAMS.map(g=>{const v=c[g.id],ex=TP.excluded||{},mini=TP.mini||{},miss=g.members.map(x=>x[0]).filter(n=>!ex[keyOf(n)]&&!played.has(keyOf(n)));
+      return `<details class="pt2" data-k="pt-${g.id}"><summary><span style="--g:${g.color}" class="gtag">${esc(g.name)}</span>${v.got}/${v.need} 人已上場${v.full?'（×1.25 達成）':miss.length?'・還沒上場：'+miss.map(esc).join('、'):''}</summary>
+      <table class="bd ptab"><thead><tr><th>成員</th><th>正式項目</th><th>2 月小遊戲</th><th>不列入</th></tr></thead><tbody>${g.members.map(([n])=>{const k=keyOf(n),cnt=Object.values(TP.players||{}).filter(o=>o&&o[k]).length,isEx=!!ex[k],ok=played.has(k);
+        return `<tr class="${isEx?'ex':ok?'ok':'no'}"><td>${esc(n)}</td><td>${cnt} 場</td><td><input type="checkbox" data-mini="${esc(n)}"${mini[k]?' checked':''} aria-label="${esc(n)} 2 月小遊戲有玩"></td><td><input type="checkbox" data-ex="${esc(n)}"${isEx?' checked':''} aria-label="${esc(n)} 不列入"></td></tr>`}).join('')}</tbody></table></details>`}).join('');
+    const openK=[...box.querySelectorAll('details[open]')].map(d=>d.dataset.k);
+    box.innerHTML=`<div class="row"><span>已登入：${esc(admin)}</span><button class="btn dark sm" type="button" data-adm="logout">登出</button></div><p class="warn" id="admMsg" aria-live="polite"></p>
+    <p class="sec">公開設定</p><div class="row"><label class="ck"><input type="checkbox" data-pub="schedule"${T.publish.schedule?' checked':''}>公開「賽程與賽果」</label><label class="ck"><input type="checkbox" data-pub="board"${T.publish.board?' checked':''}>公開「總積分榜」</label></div>
+    <p class="sec">場次與結果</p>${evs.length?evs.map(evEdit).join(''):`<p class="muted">還沒有場次。</p><button class="btn" type="button" data-adm="seed">建立預設賽季（1 月椅子競速＋麻將、2 月羽球＋匹克球、3 月德撲）</button>`}
+    <details class="addev" data-k="add"><summary>＋ 新增場次</summary><div class="row"><label>月份 <select id="nm">${[1,2,3,4,5,6].map(m=>opt(m,m+' 月',false)).join('')}</select></label><label>項目 <input id="nn" type="text" maxlength="16" placeholder="例如：匹克球"></label><label>類型 <select id="nk">${opt('個人賽','個人賽')}${opt('團體賽','團體賽')}${opt('淘汰賽','淘汰賽（四強）')}${opt('積分賽','積分賽（3 場加總）')}</select></label><button class="btn sm" type="button" data-adm="add">新增</button></div></details>
+    <p class="sec">加碼卡</p><div class="row">${GIDS.map(g=>`<label>${esc(G(g).name)} <select data-joker="${g}">${opt('','還沒用',!T.jokers[g])}${[1,2,3,4,5].map(m=>opt(m,m+' 月',+T.jokers[g]===m)).join('')}</select></label>`).join('')}</div>
+    <p class="sec">落後組挑項目（4–6 月）</p>${picks}
+    <p class="sec">參賽狀況（名字只有管理頁看得到）</p>${part}`;
+    openK.forEach(k=>{const d=box.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
+  }
+  async function save(updates){try{await write(updates)}catch(e){say('儲存失敗：'+((e&&e.code)||e))}}
+  /* 改了上場名單、2 月小遊戲或不列入之後，重算公開的人數 */
+  function partUpdate(extra){const l=clone(TP);for(const [p,v] of Object.entries(extra)){const ks=p.split('/').slice(1);let o=l;for(let i=0;i<ks.length-1;i++){o[ks[i]]=o[ks[i]]||{};o=o[ks[i]]}if(v===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=v}
+    const old=TP;TP=l;const {out}=partFromTP();TP=old;return Object.assign({},extra,{'t/part':out})}
+
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    const ic=t.closest('[data-ics]');if(ic&&T){const ev=evList().find(x=>x.id===ic.dataset.ics);if(ev)icsFile(ev);return}
+    if(!t.closest('#v-admin'))return;
+    const a=t.closest('[data-adm]');
+    if(a){const k=a.dataset.adm;
+      if(k==='login')return login();
+      if(k==='logout')return logout();
+      if(k==='seed'){const u={};Object.entries(SEED_T.events).forEach(([id,v])=>u['t/events/'+id]=v);u['t/months']=SEED_T.months;u['tp/excluded']=SEED_TP.excluded;
+        TP=Object.assign(clone(SEED_TP),TP||{});return save(partUpdate(u))}
+      if(k==='del'){const id=a.closest('[data-ev]').dataset.ev;if(!confirm('確定刪除這個場次？'))return;return save(partUpdate({['t/events/'+id]:null,['tp/players/'+id]:null}))}
+      if(k==='add'){const name=$('#nn').value.trim(),m=+$('#nm').value,kind=$('#nk').value;if(!name){say('先輸入項目名稱');return}
+        const id='e'+Date.now().toString(36),ev={m,name,kind,date:'',time:'16:00',end:'',place:'',info:''};if(kind==='淘汰賽')ev.bracket={sf:[['A','B'],['C','D']]};if(kind==='積分賽')ev.rounds=3;return save({['t/events/'+id]:ev})}}
+    const pk=t.closest('[data-pick]');if(pk){const m=pk.dataset.pick,by=$(`[data-pickby="${m}"]`).value,item=$(`[data-pickitem="${m}"]`).value;if(!item){say('沒有可以選的項目');return}return save({['t/picks/'+m]:{by,item},['t/months/'+m+'/title']:item})}
+    const up=t.closest('[data-unpick]');if(up){const m=up.dataset.unpick;return save({['t/picks/'+m]:null,['t/months/'+m+'/title']:''})}
+  });
+  document.addEventListener('change',e=>{
+    const t=e.target;if(!t.closest('#v-admin')||!admin)return;
+    const el=t.closest('[data-ev]'),id=el&&el.dataset.ev,ev=id&&T.events[id];let u=null;
+    if(ev&&t.dataset.f)u={[`t/events/${id}/${t.dataset.f}`]:t.value};
+    else if(ev&&t.dataset.sc){const [g,k]=t.dataset.sc.split('|'),v=t.value.trim()===''?null:Number(t.value);if(v!==null&&!isFinite(v)){say('請填數字');return}u={[`t/events/${id}/sc/${g}/${k}`]:v}}
+    else if(ev&&t.dataset.rank)u={[`t/events/${id}/rank/${t.dataset.rank}`]:t.value?+t.value:null};
+    else if(ev&&t.dataset.br){const k=t.dataset.br,v=t.value||null;
+      if(k==='sf0'||k==='sf1')u={[`t/events/${id}/bracket/sfWin/${k[2]}`]:v,[`t/events/${id}/bracket/finalWin`]:null,[`t/events/${id}/bracket/thirdWin`]:null};
+      else u={[`t/events/${id}/bracket/${k==='final'?'finalWin':'thirdWin'}`]:v}}
+    else if(ev&&t.dataset.player){const k=keyOf(t.dataset.player),pl=Object.assign({},(TP.players||{})[id]);if(t.checked)pl[k]=true;else delete pl[k];
+      u=partUpdate({[`tp/players/${id}/${k}`]:t.checked?true:null,[`t/events/${id}/n`]:Object.keys(pl).length})}
+    else if(t.dataset.pub)u={['t/publish/'+t.dataset.pub]:t.checked};
+    else if(t.dataset.joker)u={['t/jokers/'+t.dataset.joker]:t.value?+t.value:null};
+    else if(t.dataset.mini)u=partUpdate({['tp/mini/'+keyOf(t.dataset.mini)]:t.checked?true:null});
+    else if(t.dataset.ex)u=partUpdate({['tp/excluded/'+keyOf(t.dataset.ex)]:t.checked?true:null});
+    if(!u)return;
+    save(u);
+  });
+  /* 選單：資料一到就依公開設定解鎖 */
+  setTimeout(start,1500);
+  return {renderSchedule,renderBoard,renderAdmin};
+})();
+
 /* ===== 畫面切換 ===== */
-const VIEWS=['title','menu','teaser','news','draw','vote'];
-const RENDER={teaser:renderTeaser,news:renderNews,vote:startVote,draw:()=>{renderAll();if(!busy)say(idleLine())}};
+const VIEWS=['title','menu','teaser','news','draw','schedule','board','admin','vote'];
+const RENDER={teaser:renderTeaser,news:renderNews,vote:startVote,schedule:SEASON.renderSchedule,board:SEASON.renderBoard,admin:SEASON.renderAdmin,draw:()=>{renderAll();if(!busy)say(idleLine())}};
 function go(v){
   if(v==='groups')v='draw';
   if(!VIEWS.includes(v))v='title';
@@ -1052,7 +1384,7 @@ $('#next').addEventListener('click',()=>{
 $('#start').addEventListener('click',()=>{sfx.sel();go('menu')});
 $('#home').addEventListener('click',()=>go('title'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx.blip();go(b.dataset.go)}});
-document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>{sfx.no();$('#mtoast').textContent=`「${b.firstElementChild.nextSibling.textContent.trim()}」即將開放，敬請期待！`}));
+document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>{if(!b.hasAttribute('data-soon'))return;sfx.no();$('#mtoast').textContent=`「${b.firstElementChild.nextSibling.textContent.trim()}」即將開放，敬請期待！`}));
 $('#snd').addEventListener('click',()=>{setSound(!soundOn);sfx.sel()});
 $('#mus').addEventListener('click',()=>setMusic(!musicOn));
 const fsb=$('#fs');if(!document.fullscreenEnabled)fsb.hidden=true;
