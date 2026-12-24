@@ -1033,6 +1033,8 @@ const SEASON=(()=>{
             e5:{m:3,name:'德州撲克',kind:'個人賽',date:'',time:'16:00',end:'',place:'',info:''}},
     jokers:{},picks:{},part:{}};
   const SEED_TP={excluded:{'Johnson C_':true},mini:{},players:{}};
+  const KINDS=[['個人賽','個人賽（填名次）'],['團體賽','團體賽（填名次）'],['淘汰賽','淘汰賽（四強）'],['積分賽','積分賽（3 場加總）'],['計時賽','計時賽（各組最快）']];
+  const KIND_INFO={淘汰賽:'準決賽 → 冠軍戰＋季軍戰',積分賽:'共 3 場，每場四組各派 1 人同桌，3 場積分加總比名次',計時賽:'一次跑一人，每組人數不限，以各組最快的成績排名'};
   let lastTmG=null,T=null,TP=null,admin=null,adb=null,dbm=null,status='';
   const clone=o=>JSON.parse(JSON.stringify(o));
   const keyOf=n=>n.replace(/[.#$\[\]\/]/g,'_');   /* Firebase 的欄位名稱不能有 . */
@@ -1253,7 +1255,7 @@ const SEASON=(()=>{
         <label class="ck"><input type="checkbox" data-tmclose${e.closed?' checked':''}>比賽結束，結算名次（各組最快的一人決定名次；沒人跑的組排最後）</label>`};
     const scEdit=e=>`<div class="scroll"><table class="bd sct"><thead><tr><th>組別</th>${RK(e.rounds).map((k,i)=>`<th>第${i+1}場</th>`).join('')}<th>合計</th></tr></thead><tbody>${TEAMS.map(g=>`<tr><td>${esc(g.name)}</td>${RK(e.rounds).map((k,i)=>`<td><input type="number" step="any" inputmode="decimal" data-sc="${g.id}|${k}" value="${scNum(scOf(e,g.id)[k])?scOf(e,g.id)[k]:''}" aria-label="${esc(g.name)} 第 ${i+1} 場積分"></td>`).join('')}<td>${f1(scTotal(e,g.id))}</td></tr>`).join('')}</tbody></table></div><p class="meta">3 場都填完會自動排名次；可以填負數，同分同名次。</p>`;
     const evEdit=e=>{const pl=(TP.players||{})[e.id]||{};return `<div class="aev" data-ev="${esc(e.id)}">
-      <div class="row"><b>${e.m} 月｜${esc(e.name)}</b><span class="meta">${esc(when(e))}${e.place?' · '+esc(e.place):''}</span><button class="btn dark sm" type="button" data-adm="del">刪除</button></div>
+      <div class="row"><b>${e.m} 月｜${esc(e.name)}</b><span class="meta">${esc(when(e))}${e.place?' · '+esc(e.place):''}</span><label>類型 <select data-kind>${KINDS.map(([k,l])=>opt(k,l,(e.kind||'個人賽')===k)).join('')}</select></label><button class="btn dark sm" type="button" data-adm="del">刪除</button></div>
       <div class="row"><label>日期 <input type="date" data-f="date" value="${esc(e.date||'')}"></label><label>開始 <input type="time" data-f="time" value="${esc(e.time||'')}"></label><label>結束 <input type="time" data-f="end" value="${esc(e.end||'')}"></label><label>地點 <input type="text" data-f="place" value="${esc(e.place||'')}" maxlength="20"></label><label>說明 <input type="text" data-f="info" value="${esc(e.info||'')}" maxlength="40"></label></div>
       <div class="row"><span class="lab">結果</span>${e.bracket?brEdit(e):e.rounds?scEdit(e):e.timed?tmEdit(e):GIDS.map(g=>`<label>${esc(G(g).name)} <select data-rank="${g}">${opt('','—',!(e.rank||{})[g])}${[1,2,3,4].map(n=>opt(n,'第 '+n+' 名',(e.rank||{})[g]===n)).join('')}</select></label>`).join('')}</div>
       <details data-k="ev-${esc(e.id)}"><summary>上場名單（已勾 ${Object.keys(pl).length} 人）</summary>${TEAMS.map(g=>`<div class="pl"><span style="--g:${g.color}" class="gtag">${esc(g.name)}</span>${g.members.map(([n])=>`<label class="ck"><input type="checkbox" data-player="${esc(n)}"${pl[keyOf(n)]?' checked':''}>${esc(n)}</label>`).join('')}</div>`).join('')}</details></div>`};
@@ -1266,7 +1268,7 @@ const SEASON=(()=>{
     box.innerHTML=`<div class="row"><span>已登入：${esc(admin)}</span><button class="btn dark sm" type="button" data-adm="logout">登出</button></div><p class="warn" id="admMsg" aria-live="polite"></p>
     <p class="sec">公開設定</p><div class="row"><label class="ck"><input type="checkbox" data-pub="schedule"${T.publish.schedule?' checked':''}>公開「賽程與賽果」</label><label class="ck"><input type="checkbox" data-pub="board"${T.publish.board?' checked':''}>公開「總積分榜」</label></div>
     <p class="sec">場次與結果</p>${evs.length?evs.map(evEdit).join(''):`<p class="muted">還沒有場次。</p><button class="btn" type="button" data-adm="seed">建立預設賽季（1 月椅子競速＋麻將、2 月羽球＋匹克球、3 月德撲）</button>`}
-    <details class="addev" data-k="add"><summary>＋ 新增場次</summary><div class="row"><label>月份 <select id="nm">${[1,2,3,4,5,6].map(m=>opt(m,m+' 月',false)).join('')}</select></label><label>項目 <input id="nn" type="text" maxlength="16" placeholder="例如：匹克球"></label><label>類型 <select id="nk">${opt('個人賽','個人賽')}${opt('團體賽','團體賽')}${opt('淘汰賽','淘汰賽（四強）')}${opt('積分賽','積分賽（3 場加總）')}${opt('計時賽','計時賽（各組最快）')}</select></label><button class="btn sm" type="button" data-adm="add">新增</button></div></details>
+    <details class="addev" data-k="add"><summary>＋ 新增場次</summary><div class="row"><label>月份 <select id="nm">${[1,2,3,4,5,6].map(m=>opt(m,m+' 月',false)).join('')}</select></label><label>項目 <input id="nn" type="text" maxlength="16" placeholder="例如：匹克球"></label><label>類型 <select id="nk">${KINDS.map(([k,l])=>opt(k,l,false)).join('')}</select></label><button class="btn sm" type="button" data-adm="add">新增</button></div></details>
     <p class="sec">加碼卡</p><div class="row">${GIDS.map(g=>`<label>${esc(G(g).name)} <select data-joker="${g}">${opt('','還沒用',!T.jokers[g])}${[1,2,3,4,5].map(m=>opt(m,m+' 月',+T.jokers[g]===m)).join('')}</select></label>`).join('')}</div>
     <p class="sec">落後組挑項目（4–6 月）</p>${picks}
     <p class="sec">參賽狀況（名字只有管理頁看得到）</p>${part}`;
@@ -1307,7 +1309,12 @@ const SEASON=(()=>{
     const el=t.closest('[data-ev]'),id=el&&el.dataset.ev,ev=id&&T.events[id];let u=null;
     if(ev&&t.hasAttribute('data-tmg')){lastTmG=t.value;const ns=el.querySelector('[data-tmn]');ns.innerHTML=G(t.value).members.map(([n])=>opt(n,n,false)).join('');return}
     if(ev&&t.hasAttribute('data-tmn')||ev&&t.hasAttribute('data-tms'))return;
-    if(ev&&t.hasAttribute('data-tmclose'))u={[`t/events/${id}/closed`]:t.checked?true:null};
+    if(ev&&t.hasAttribute('data-kind')){const k=t.value,has=!!(ev.rank||ev.sc||ev.tm||(ev.bracket&&(ev.bracket.sfWin||ev.bracket.finalWin)));
+      if(has&&!confirm('換類型會清掉這個場次已經填的結果，確定嗎？')){t.value=ev.kind||'個人賽';return}
+      u={[`t/events/${id}/kind`]:k,[`t/events/${id}/bracket`]:k==='淘汰賽'?{sf:[['A','B'],['C','D']]}:null,[`t/events/${id}/rounds`]:k==='積分賽'?3:null,[`t/events/${id}/timed`]:k==='計時賽'?true:null,
+        [`t/events/${id}/rank`]:null,[`t/events/${id}/sc`]:null,[`t/events/${id}/tm`]:null,[`t/events/${id}/closed`]:null};
+      if(!ev.info&&KIND_INFO[k])u[`t/events/${id}/info`]=KIND_INFO[k]}
+    else if(ev&&t.hasAttribute('data-tmclose'))u={[`t/events/${id}/closed`]:t.checked?true:null};
     else if(ev&&t.dataset.f)u={[`t/events/${id}/${t.dataset.f}`]:t.value};
     else if(ev&&t.dataset.sc){const [g,k]=t.dataset.sc.split('|'),v=t.value.trim()===''?null:Number(t.value);if(v!==null&&!isFinite(v)){say('請填數字');return}u={[`t/events/${id}/sc/${g}/${k}`]:v}}
     else if(ev&&t.dataset.rank)u={[`t/events/${id}/rank/${t.dataset.rank}`]:t.value?+t.value:null};
