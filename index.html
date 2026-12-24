@@ -214,6 +214,17 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
 .vadd input{font:inherit;font-size:20px;background:var(--line);color:var(--ink);border:4px solid var(--ink);padding:4px 10px;width:min(100%,280px)}
 .vadd input:focus-visible{outline:4px dashed var(--goldL);outline-offset:2px}
 .vmsg{flex-basis:100%;margin:0;font-size:18px;color:var(--goldL);min-height:1.4em}
+.vlogin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px;padding:12px 14px;background:var(--panel2);border:4px solid var(--ink);box-shadow:inset 3px 3px 0 #3d3a82}
+.vlogin p{margin:0}
+#vwho{flex:1 1 260px;font-size:19px}
+.vlogin.ok{background:#1d3b33;box-shadow:inset 3px 3px 0 #2c5a4d}
+.vlogin.ok #vwho::before{content:"✓ ";color:#7ee2a8}
+.vtip,.vlmsg{flex-basis:100%;font-size:17px;color:var(--goldL)}
+.vlmsg:empty{display:none}
+.vtip a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.vlogin.nudge{animation:nudge .4s steps(4,end) 2}
+@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){.vlogin.nudge{animation:none;outline:4px dashed var(--goldL)}}
 </style>
 <style>
 #v-draw{flex-direction:column;gap:20px;padding:76px 24px 32px}
@@ -339,6 +350,7 @@ table.bd{width:100%;border-collapse:collapse;font-size:18px;margin-top:20px;min-
   <div class="ptop"><button class="btn dark" data-go="menu">← 選單</button><h2>比賽項目投票</h2><span class="sample" id="vmode">示意模式：其他人的票是模擬的</span></div>
   <div class="panel sheet">
     <div class="vhead"><p>接下來想比什麼？每人最多投 <b id="vmax">10</b> 項，你還可以投 <b id="vleft">10</b> 票。再按一次可以取消。</p><span class="live" id="vlive">即時更新中</span><button class="qr" id="qrBtn" type="button" aria-label="放大投票頁的 QR code"><svg class="qrsvg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="投票頁 QR code：https://reytai-hldwn.github.io/holdwincup/#vote"><rect width="37" height="37" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h2v1h-2zM23 3h2v1h-2zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM19 4h6v1h-6zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM17 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h4v1h-4zM17 6h1v1h-1zM20 6h1v1h-1zM24 6h2v1h-2zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM15 7h2v1h-2zM18 7h2v1h-2zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h3v1h-3zM16 9h1v1h-1zM24 9h2v1h-2zM2 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h3v1h-3zM17 10h1v1h-1zM19 10h1v1h-1zM26 10h3v1h-3zM31 10h3v1h-3zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM16 11h2v1h-2zM20 11h3v1h-3zM24 11h2v1h-2zM30 11h3v1h-3zM2 12h1v1h-1zM4 12h7v1h-7zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h2v1h-2zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM2 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h3v1h-3zM21 13h2v1h-2zM27 13h8v1h-8zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h3v1h-3zM11 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h3v1h-3zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h2v1h-2zM2 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h2v1h-2zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h3v1h-3zM31 15h1v1h-1zM33 15h2v1h-2zM2 16h2v1h-2zM6 16h4v1h-4zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM27 16h4v1h-4zM32 16h2v1h-2zM2 17h2v1h-2zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h1v1h-1zM4 18h2v1h-2zM7 18h3v1h-3zM11 18h1v1h-1zM13 18h3v1h-3zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h1v1h-1zM12 19h3v1h-3zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM4 20h5v1h-5zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM21 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM28 20h2v1h-2zM31 20h2v1h-2zM34 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM10 21h1v1h-1zM12 21h3v1h-3zM17 21h1v1h-1zM19 21h4v1h-4zM24 21h1v1h-1zM26 21h2v1h-2zM30 21h3v1h-3zM2 22h7v1h-7zM15 22h4v1h-4zM22 22h2v1h-2zM25 22h3v1h-3zM29 22h3v1h-3zM34 22h1v1h-1zM2 23h3v1h-3zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h6v1h-6zM29 23h4v1h-4zM2 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM22 24h2v1h-2zM32 24h2v1h-2zM2 25h1v1h-1zM6 25h1v1h-1zM9 25h2v1h-2zM13 25h1v1h-1zM16 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM30 25h5v1h-5zM2 26h3v1h-3zM8 26h3v1h-3zM12 26h1v1h-1zM17 26h2v1h-2zM21 26h1v1h-1zM26 26h5v1h-5zM10 27h2v1h-2zM14 27h2v1h-2zM17 27h2v1h-2zM20 27h3v1h-3zM25 27h2v1h-2zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM15 28h1v1h-1zM17 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM24 29h3v1h-3zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM11 30h4v1h-4zM16 30h2v1h-2zM20 30h1v1h-1zM23 30h1v1h-1zM26 30h6v1h-6zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h2v1h-2zM25 31h3v1h-3zM29 31h4v1h-4zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM12 32h1v1h-1zM15 32h2v1h-2zM18 32h3v1h-3zM22 32h2v1h-2zM26 32h2v1h-2zM29 32h2v1h-2zM33 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h1v1h-1zM16 33h3v1h-3zM20 33h3v1h-3zM29 33h4v1h-4zM2 34h7v1h-7zM10 34h2v1h-2zM14 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1z" fill="#120d26"/></svg><span>手機掃這裡投票</span></button></div>
+    <div class="vlogin" id="vlogin"><p id="vwho">用公司 Google 帳號登入後才能投票。</p><button class="btn" id="vsign" type="button">用公司 Google 帳號登入</button><button class="btn dark sm" id="vout" type="button" hidden>換帳號</button><p class="vtip" id="vtip" hidden>你現在是在 LINE 之類的 App 裡開網頁，Google 不讓這裡登入。<a href="?openExternalBrowser=1#vote">按這裡用瀏覽器打開</a>，或點右上角選單 →「用瀏覽器開啟」。</p><p class="vlmsg" id="vlmsg" aria-live="polite"></p></div>
     <div class="vcards" id="vcards" aria-live="polite"></div>
     <form class="vadd" id="vadd"><label for="vname">想比別的？</label><input id="vname" maxlength="16" placeholder="例如：桌球" autocomplete="off"><button class="btn" type="submit">新增項目</button><p class="vmsg" id="vmsg" aria-live="polite"></p></form>
   </div>
@@ -545,34 +557,111 @@ function drawScene(t){
 /* ===== 比賽項目投票 ===== */
 // Firebase 設定（從 Firebase 主控台複製）。只有放在 GitHub 網站上才會連線；在 Claude 預覽裡用示意資料
 const FIREBASE_CONFIG={apiKey:"AIzaSyAPOSO8mIBN9C8t6TRC8hQ8BeTYmj5IPsU",authDomain:"holdwin-cup.firebaseapp.com",databaseURL:"https://holdwin-cup-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"holdwin-cup",storageBucket:"holdwin-cup.firebasestorage.app",messagingSenderId:"140791502442",appId:"1:140791502442:web:af47824198a30a64721c13"};
-const LIVE=!!FIREBASE_CONFIG&&location.hostname.endsWith('github.io');
+const LIVE=window.__FB_LIVE===true||(!!FIREBASE_CONFIG&&location.hostname.endsWith('github.io'));
+const FB_BASE=window.__FB_BASE||'https://www.gstatic.com/firebasejs/10.12.2/';
 const MAX_PICKS=10,MAX_OPTIONS=40;
 const DEFAULT_OPTIONS=['麻將','英雄聯盟','飛鏢','射箭','保齡球','反應力','問答','樂樂棒','躲避球','鬼抓人','Switch','辦公室椅競速大賽','德州撲克'];
-const VCACHE='holdwin-vote-cache';
+const VCACHE='holdwin-vote-cache',VCARRY='holdwin-vote-carry';
 let VS={options:DEFAULT_OPTIONS.map((name,i)=>({id:'o'+(i+1),name,votes:null})),mine:[]};
 try{const c=JSON.parse(localStorage.getItem(VCACHE));if(c&&Array.isArray(c.options)&&c.options.length)VS={options:c.options,mine:c.mine||[]}}catch(e){}
-let FB=null,UID=null,optSnap=null,voteSnap=null,vStarted=false,vSlow=null;
+let FB=null,AU=null,UID=null,ME=null,optSnap=null,voteSnap=null,vStarted=false,vSlow=null,signing=false;
 const setLive=t=>{$('#vlive').textContent=t};
+const lmsg=t=>{$('#vlmsg').textContent=t};
+const isSlot=k=>/^s(10|[1-9])$/.test(k);
+const picksOf=b=>[...new Set(Object.entries(b||{}).filter(([k])=>isSlot(k)).map(([,v])=>v))];
+const IN_APP=/\bLine\/|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent);
+const DEMO_USER={name:null};
+const signedIn=()=>LIVE?!!(ME&&!ME.isAnonymous&&ME.email):!!DEMO_USER.name;
+function setMe(u){if(!u)return;ME=u;UID=u.uid;renderLogin();recompute()}
+function renderLogin(){
+  const on=signedIn(),box=$('#vlogin');
+  box.classList.toggle('ok',on);
+  $('#vwho').textContent=on?`已用 ${LIVE?ME.email:DEMO_USER.name} 登入，可以投票了。`:LIVE&&!ME?'正在確認登入狀態…':'用公司 Google 帳號登入後才能投票，一人一份票。之前投過的票會保留。';
+  $('#vsign').hidden=on;$('#vsign').disabled=signing||(LIVE&&!AU);$('#vout').hidden=!on;$('#vtip').hidden=on||!IN_APP;
+}
+function needLogin(){
+  sfx.no();lmsg('先用公司 Google 帳號登入，才能投票或新增項目。');
+  const b=$('#vlogin');b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');
+  b.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'});$('#vsign').focus({preventScroll:true});
+}
 function fbLoad(){
   if(FB)return FB;
-  const base='https://www.gstatic.com/firebasejs/10.12.2/';
-  FB=Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js')]).then(async([appM,authM,dbM])=>{
-    const app=appM.initializeApp(FIREBASE_CONFIG),cred=await authM.signInAnonymously(authM.getAuth(app));UID=cred.user.uid;
+  FB=Promise.all([import(FB_BASE+'firebase-app.js'),import(FB_BASE+'firebase-auth.js'),import(FB_BASE+'firebase-database.js')]).then(async([appM,authM,dbM])=>{
+    const app=appM.initializeApp(FIREBASE_CONFIG),auth=authM.getAuth(app);
+    await auth.authStateReady();
+    if(!auth.currentUser)await authM.signInAnonymously(auth);
     const db=dbM.getDatabase(app),api={db,...dbM};
+    AU={...authM,auth,api};
+    setMe(auth.currentUser);
+    authM.onAuthStateChanged(auth,u=>setMe(u));
     dbM.onValue(dbM.ref(db,'.info/connected'),s=>setLive(s.val()?'即時連線中':'連線中…'));
-    dbM.onValue(dbM.ref(db,'options'),s=>{optSnap=s.val()||{};if(!s.exists())DEFAULT_OPTIONS.forEach((name,i)=>dbM.set(dbM.ref(db,'options/o'+(i+1)),{name,by:'host',t:dbM.serverTimestamp()}).catch(()=>{}));recompute()},()=>setLive('連線不穩，稍後自動重試'));
+    dbM.onValue(dbM.ref(db,'options'),s=>{optSnap=s.val()||{};recompute()},()=>setLive('連線不穩，稍後自動重試'));
     dbM.onValue(dbM.ref(db,'votes'),s=>{voteSnap=s.val()||{};recompute()});
     return api;
   });
   FB.catch(()=>{setLive('連線失敗，請重新整理');FB=null});
   return FB;
 }
+async function signIn(){
+  if(signing)return;
+  if(!LIVE){DEMO_USER.name='示意帳號';renderLogin();lmsg('（示意）登入成功，可以投票了。');sfx.sel();return}
+  if(!AU){lmsg('還在連線，稍等一下再按。');fbLoad();return}
+  signing=true;$('#vsign').disabled=true;lmsg('');
+  const A=AU,f=A.api,p=new A.GoogleAuthProvider();p.setCustomParameters({hd:'*',prompt:'select_account'});
+  try{
+    let res;const me=A.auth.currentUser;
+    if(me&&me.isAnonymous){
+      try{res=await A.linkWithPopup(me,p)}
+      catch(e){
+        if(!e||e.code!=='auth/credential-already-in-use')throw e;
+        // 這個公司帳號在別的瀏覽器已經登入過：這個瀏覽器的匿名舊票收起來，一人只算一份
+        const cred=A.GoogleAuthProvider.credentialFromError(e);if(!cred)throw e;
+        const old=picksOf((voteSnap||{})[me.uid]);
+        if(old.length){try{localStorage.setItem(VCARRY,JSON.stringify(old))}catch(x){}try{await f.remove(f.ref(f.db,'votes/'+me.uid))}catch(x){}}
+        res=await A.signInWithCredential(A.auth,cred);
+      }
+    }else res=await A.signInWithPopup(A.auth,p);
+    const info=A.getAdditionalUserInfo(res),email=(res.user&&res.user.email)||'這個帳號';
+    if(!(info&&info.profile&&info.profile.hd)){
+      if(res.operationType==='link')await A.unlink(res.user,'google.com');
+      else{await A.signOut(A.auth);await A.signInAnonymously(A.auth)}
+      setMe(A.auth.currentUser);sfx.no();
+      lmsg(`${email} 不是公司帳號，請改用公司的 Google 帳號登入。`);return;
+    }
+    setMe(A.auth.currentUser);
+    await afterLogin();
+  }catch(e){
+    const c=(e&&e.code)||'';sfx.no();
+    lmsg(c==='auth/popup-blocked'?'瀏覽器擋住了登入視窗，請再按一次「用公司 Google 帳號登入」。':
+      /popup-closed|cancelled-popup/.test(c)?'登入取消了，想投票時再按一次登入。':
+      /unauthorized-domain|operation-not-allowed|configuration-not-found/.test(c)?'登入功能還沒開好，請稍後再試。':
+      /web-storage|internal-error/.test(c)&&IN_APP?'這個 App 裡沒辦法登入，請用瀏覽器打開這一頁。':'登入沒有成功，請再試一次。');
+  }finally{signing=false;renderLogin()}
+}
+async function afterLogin(){
+  const f=AU.api,uid=UID;let carry=[],cur={};
+  try{carry=JSON.parse(localStorage.getItem(VCARRY))||[]}catch(e){}
+  try{cur=(await f.get(f.ref(f.db,'votes/'+uid))).val()||{}}catch(e){}
+  const has=picksOf(cur).length,upd={g:true};let msg=has?'登入成功！你之前投的票都還在。':'登入成功，可以投票了。';
+  if(!has&&carry.length){const ok=carry.filter(k=>!optSnap||optSnap[k]).slice(0,MAX_PICKS);ok.forEach((k,i)=>{upd[SLOTS[i]]=k});if(ok.length)msg='登入成功！你之前在這個瀏覽器投的票已經接到公司帳號上。'}
+  try{await f.update(f.ref(f.db,'votes/'+uid),upd);try{localStorage.removeItem(VCARRY)}catch(e){}sfx.sel()}
+  catch(e){msg='登入了，但這個帳號不能投票。請按「換帳號」，改用公司的 Google 帳號。'}
+  lmsg(msg);
+}
+async function switchAccount(){
+  if(!LIVE){DEMO_USER.name=null;renderLogin();lmsg('');return}
+  if(!AU)return;
+  try{await AU.signOut(AU.auth);await AU.signInAnonymously(AU.auth);setMe(AU.auth.currentUser);lmsg('已登出。請用公司的 Google 帳號重新登入。')}
+  catch(e){lmsg('沒有登出成功，請重新整理再試一次。')}
+}
+$('#vsign').addEventListener('click',signIn);
+$('#vout').addEventListener('click',switchAccount);
 function recompute(){
   if(!optSnap||!voteSnap)return;
   clearTimeout(vSlow);
-  const count={};Object.values(voteSnap).forEach(v=>new Set(Object.values(v||{})).forEach(k=>{count[k]=(count[k]||0)+1}));
+  const count={};Object.values(voteSnap).forEach(v=>picksOf(v).forEach(k=>{count[k]=(count[k]||0)+1}));
   const ids=Object.keys(optSnap);
-  VS={options:ids.map(id=>({id,name:String(optSnap[id].name||''),votes:count[id]||0})),mine:[...new Set(Object.values(voteSnap[UID]||{}))].filter(k=>optSnap[k])};
+  VS={options:ids.map(id=>({id,name:String(optSnap[id].name||''),votes:count[id]||0})),mine:picksOf(voteSnap[UID]).filter(k=>optSnap[k])};
   try{localStorage.setItem(VCACHE,JSON.stringify(VS))}catch(e){}
   renderVote();
 }
@@ -600,14 +689,16 @@ function renderVote(){
 }
 const SLOTS=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
 function slotUpdate(id,remove){
-  const cur=(voteSnap||{})[UID]||{},upd={};
-  if(remove){Object.entries(cur).forEach(([k,v])=>{if(v===id)upd[k]=null});return upd}
-  Object.entries(cur).forEach(([k,v])=>{if(!optSnap[v])upd[k]=null});
-  const used=new Set(Object.entries(cur).filter(([k,v])=>optSnap[v]).map(([k])=>k)),slot=SLOTS.find(k=>!used.has(k));
-  if(!slot)return null;upd[slot]=id;return upd;
+  const ent=Object.entries((voteSnap||{})[UID]||{}).filter(([k])=>isSlot(k)),upd={};
+  if(remove){ent.forEach(([k,v])=>{if(v===id)upd[k]=null});return upd}
+  ent.forEach(([k,v])=>{if(!optSnap[v])upd[k]=null});
+  const used=new Set(ent.filter(([k,v])=>optSnap[v]).map(([k])=>k)),slot=SLOTS.find(k=>!used.has(k));
+  if(!slot)return null;upd[slot]=id;upd.g=true;return upd;
 }
+const voteErr=e=>/permission/i.test((e&&(e.code||e.message))||'')?'沒有投成功：投票可能已經截止，或這不是公司帳號（可以按上面的「換帳號」）。':'沒有投成功，請再按一次。';
 async function castVote(id){
   const mine=VS.mine.includes(id);
+  if(!signedIn()){needLogin();return}
   if(!mine&&VS.mine.length>=MAX_PICKS){sfx.no();$('#vmsg').textContent=`每人最多投 ${MAX_PICKS} 項，先取消一項再投。`;return}
   $('#vmsg').textContent='';sfx.sel();
   if(!LIVE){const d=DEMO,o=d.options.find(x=>x.id===id);if(o){if(mine){d.mine=d.mine.filter(x=>x!==id);o.votes--}else{d.mine.push(id);o.votes++}}demoShow();return}
@@ -615,17 +706,18 @@ async function castVote(id){
     const f=await fbLoad();if(!UID)return;
     const upd=slotUpdate(id,mine);if(!upd){$('#vmsg').textContent=`每人最多投 ${MAX_PICKS} 項，先取消一項再投。`;return}
     await f.update(f.ref(f.db,'votes/'+UID),upd);
-  }catch(e){$('#vmsg').textContent='沒有投成功，請再按一次。'}
+  }catch(e){$('#vmsg').textContent=voteErr(e)}
 }
 $('#vadd').addEventListener('submit',async e=>{
   e.preventDefault();const inp=$('#vname'),name=inp.value.replace(/<[^>]*>/g,'').replace(/[<>"'`]/g,'').replace(/^[=+\-@]+/,'').replace(/\s+/g,' ').trim();
+  if(!signedIn()){needLogin();return}
   if(!name){$('#vmsg').textContent='先輸入項目名稱。';inp.focus();return}
   if(name.length>16){$('#vmsg').textContent='名稱最多 16 個字。';return}
   if(VS.options.some(x=>x.name.toLowerCase()===name.toLowerCase())){$('#vmsg').textContent=`「${name}」已經在投票裡了。`;return}
   if(VS.options.length>=MAX_OPTIONS){$('#vmsg').textContent='項目已經很多了，請先投現有的項目。';return}
   sfx.sel();inp.value='';const got=VS.mine.length<MAX_PICKS;
   if(!LIVE){const o={id:'o'+(DEMO.options.length+1),name,votes:got?1:0};DEMO.options.push(o);if(got)DEMO.mine.push(o.id);demoShow()}
-  else{try{const f=await fbLoad(),r=f.push(f.ref(f.db,'options'));await f.set(r,{name,by:UID,t:f.serverTimestamp()});const upd=got&&slotUpdate(r.key,false);if(upd)await f.update(f.ref(f.db,'votes/'+UID),upd)}catch(err){$('#vmsg').textContent='沒有新增成功，請再試一次。';return}}
+  else{try{const f=await fbLoad(),r=f.push(f.ref(f.db,'options'));await f.set(r,{name,by:UID,t:f.serverTimestamp()});const upd=got&&slotUpdate(r.key,false);if(upd)await f.update(f.ref(f.db,'votes/'+UID),upd)}catch(err){$('#vmsg').textContent=/permission/i.test((err&&(err.code||err.message))||'')?'沒有新增成功：投票可能已經截止，或這不是公司帳號。':'沒有新增成功，請再試一次。';return}}
   $('#vmsg').textContent=got?`已新增「${name}」，並幫你投了一票。`:`已新增「${name}」。你的 ${MAX_PICKS} 票用完了，想投它要先取消一項。`;
 });
 $('#vmode').hidden=LIVE;
@@ -633,7 +725,7 @@ $('#qrBtn').addEventListener('click',()=>{$('#qrModal').hidden=false});
 $('#qrModal').addEventListener('click',()=>{$('#qrModal').hidden=true});
 
 function startVote(){
-  renderVote();
+  renderVote();renderLogin();
   if(!LIVE){demoShow();setLive('示意模式');if(!vStarted){vStarted=true;setInterval(()=>{if(document.body.dataset.view==='vote'&&document.visibilityState==='visible')demoTick()},2500)}return}
   if(!optSnap){setLive('連線中…');clearTimeout(vSlow);vSlow=setTimeout(()=>{if(!optSnap)setLive('連線較慢，稍等一下…')},3000)}
   fbLoad();
